@@ -1,0 +1,42 @@
+---
+import Intro from "../../components/Intro.astro";
+import Rows from "../../components/Rows.astro";
+import Shelves from "../../components/Shelves.astro";
+import Page from "../../layouts/Page.astro";
+import { absolute, collections, inWords, toneStyle, type Collection } from "../../lib/objects";
+
+export const getStaticPaths = () => collections.map((collection) => ({ params: { slug: collection.slug }, props: { collection } }));
+
+interface Props { collection: Collection }
+const { collection: c } = Astro.props;
+const { tones } = c.objects[0]!;
+const image = `/derived/collections/${c.slug}.jpg`;
+---
+<Page
+  title={c.seo.title}
+  description={c.seo.description}
+  image={image}
+  imageAlt={`Objects from ${c.name}: ${inWords(c.objects.slice(0, 5).map((o) => o.name))}`}
+  theme={tones.deep}
+  headerInk={[tones.pale, tones.pale, tones.pale]}
+  graph={[{
+    "@type": "CollectionPage", name: c.name, description: c.seo.description, url: absolute(c.url), image: absolute(image),
+    mainEntity: {
+      "@type": "ItemList", numberOfItems: c.objects.length,
+      itemListElement: c.objects.map((o, i) => ({ "@type": "ListItem", position: i + 1, name: o.name, url: absolute(`/objects/${o.slug}`) })),
+    },
+  }, {
+    "@type": "BreadcrumbList",
+    itemListElement: [["Not Included", "/"], [c.name, c.url]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: absolute(path!) })),
+  }]}
+>
+  <section class="sheet head" style={toneStyle(c.objects[0]!)} aria-labelledby={`${c.slug}-name`}>
+    <Intro collection={c} heading="h1" />
+  </section>
+  <section aria-label="Objects"><Rows objects={c.objects} heading="h2" /></section>
+  <Shelves collections={collections.filter((x) => x.slug !== c.slug)} />
+</Page>
+
+<style>
+  .head { --ground: var(--deep); --fore: var(--pale); --line: currentColor; padding-top: clamp(8rem, 15vw, 13rem); }
+</style>

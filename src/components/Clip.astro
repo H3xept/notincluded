@@ -1,0 +1,41 @@
+---
+/** A silent looping clip. It loads and plays only while it is on screen, and it can be paused. */
+import type { Item } from "../lib/objects";
+interface Props { object: Item }
+const { object: o } = Astro.props;
+---
+<ni-clip>
+  <video src={`/objects/${o.slug}/clip.mp4`} width="1080" height="1920" muted loop playsinline preload="none"
+    aria-label={`Animation: the ${o.equation[1]} goes into the ${o.name}. No sound.`}></video>
+  <button type="button">Play</button>
+</ni-clip>
+
+<style>
+  ni-clip { display: block; position: relative; background: var(--field); }
+  video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+  button { position: absolute; left: 0; bottom: 0; border: 0; padding: 0.7rem 1.1rem 0.75rem; background: var(--deep); color: var(--pale); font: 400 1rem/1 var(--display); }
+  button:hover { text-decoration: underline; }
+  button:focus-visible { outline: 3px solid var(--white); outline-offset: -6px; }
+</style>
+
+<script>
+  class NiClip extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector("video")!, button = this.querySelector("button")!;
+      let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const label = () => { button.textContent = video.paused ? "Play" : "Pause"; };
+      video.addEventListener("play", label);
+      video.addEventListener("pause", label);
+      button.addEventListener("click", () => {
+        wanted = video.paused;
+        if (wanted) void video.play(); else video.pause();
+      });
+      new IntersectionObserver(([e]) => {
+        if (!e!.isIntersecting) return video.pause();
+        if (wanted) video.play().catch(() => { wanted = false; });
+        else if (video.preload === "none") video.preload = "metadata"; // a still first frame
+      }, { rootMargin: "120px" }).observe(video);
+    }
+  }
+  customElements.define("ni-clip", NiClip);
+</script>

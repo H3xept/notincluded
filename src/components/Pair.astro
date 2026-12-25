@@ -1,0 +1,172 @@
+---
+/**
+ * One object in its colour field. The picture runs on into the field, so there is no visible edge.
+ * The everyday item lies beside the object until somebody puts it in; then the word "not" drops out of the sentence.
+ */
+import { fieldStyle, picture, type Item } from "../lib/objects";
+import { em, inTwo } from "../lib/width";
+
+interface Props {
+  object: Item;
+  /** split: picture beside the text on wide screens. column: text always under the picture.
+   *  tile: a small column in a quilt, two or more across on any screen. */
+  layout: "split" | "column" | "tile";
+  side?: "left" | "right";
+  /** opening: first thing on a page; loads at once, item lies loose in the field and can be dragged in. */
+  opening?: boolean;
+  heading: "h1" | "h2" | "h3";
+  link?: boolean;
+}
+const { object: o, layout, side = "right", opening = false, heading: H, link = false } = Astro.props;
+const without = picture(o, "without"), hero = picture(o, "hero");
+/** Width of the picture, or of a share of it, for the browser's choice of file. */
+const sizesFor = (share: number) => {
+  const vw = (n: number) => `${Math.ceil(n * share)}vw`;
+  if (layout === "tile") return `(min-width: 1000px) ${vw(25)}, ${vw(50)}`;
+  return layout === "column" ? `(min-width: 760px) ${vw(50)}, ${vw(100)}` : `(min-aspect-ratio: 1/1) ${vw(56)}, ${vw(100)}`;
+};
+const sizes = sizesFor(1);
+
+// The size follows from the longest line: a short name stays on one line, a long one takes two,
+// and "not" (2.3 em with its slab) always stands beside the last word of the item.
+const nouns = o.noun.split(" "), last = nouns.pop()!;
+const name = `${o.name}.`;
+const fit = 0.05 + Math.max(5.35, em(name) <= 8.1 ? em(name) : inTwo(name), ...nouns.map(em), em(`${last} `) + 2.3);
+
+const i = o.item;
+const itemStyle = i && [
+  `--bx:${i.box.x + i.box.w / 2}`, `--by:${i.box.y + i.box.h / 2}`, `--bw:${i.box.w}`, `--bh:${i.box.h}`,
+  `--rest-x:${i.rest.x}`, `--rest-y:${i.rest.y}`, `--rest-turn:${i.rest.turn}deg`, `--rest-scale:${i.rest.scale}`, `--open-scale:${i.rest.open}`, `--open-y:${i.rest.openY}`,
+].join(";");
+// a string runs out of the picture; beside the text it must not stop at the border
+const runs = i && (side === "right" ? i.box.x < 0.01 : i.box.x + i.box.w > 0.99);
+const cut = i && ((w: number) => `/derived/${o.slug}/item-${w}.webp`);
+const hint = `hint-${o.slug}`;
+// decoding="sync": without a running animation WebKit does not repaint when a late picture is decoded
+---
+<ni-pair class:list={["pair", "fades", layout, side, { column: layout === "tile", opening, runs }]} style={fieldStyle(o)} data-in={`Take out the ${o.equation[1]}`} data-out={`Put in the ${o.equation[1]}`}>
+  <div class="stage">
+    <div class="pic" style={`view-transition-name:pic-${o.slug}`}>
+      <img class="without" src={without.src} srcset={without.srcset} {sizes} width={without.width} height={without.height}
+        alt={`${o.name}, ${o.kind}, without its ${o.equation[1]}`} loading={opening ? "eager" : "lazy"} fetchpriority={opening ? "high" : "auto"} decoding="sync" />
+      {i && cut && (
+        <img class="item" style={itemStyle} src={cut(i.half)} srcset={`${cut(i.half)} ${i.half}w, ${cut(i.width)} ${i.width}w`}
+          sizes={sizesFor(i.box.w)}
+          width={i.width} height={i.height} alt="" loading={opening ? "eager" : "lazy"} decoding="sync" draggable="false" />
+      )}
+      <img class="with" src={hero.src} srcset={hero.srcset} {sizes} width={hero.width} height={hero.height}
+        alt={`${o.name}, ${o.kind}, with the ${o.equation[1]} in place`} aria-hidden="true" loading={opening ? "eager" : "lazy"} fetchpriority="low" />
+    </div>
+  </div>
+  <div class="say">
+    <div class="inner">
+      <H class="sentence" style={`--fit:${fit.toFixed(2)}`}>
+        <span class="name">{link ? <a href={`/objects/${o.slug}`}>{o.name}.</a> : `${o.name}.`}</span>
+        <span class="claim">{nouns.length > 0 && `${nouns.join(" ")} `}<span class="last">{last} <button type="button" class="not" aria-pressed="true" aria-describedby={hint}>not</button></span><br /> included.</span>
+      </H>
+      <span class="vh" id={hint}>Put in the {o.equation[1]}</span>
+      <div class="more"><slot /></div>
+    </div>
+  </div>
+</ni-pair>
+
+<style>
+  .pair {
+    display: grid; position: relative; color: var(--ink); overflow: clip;
+    --ph: calc(var(--pw) * 1.25);
+  }
+  .stage { position: relative; }
+  .pic { position: relative; width: var(--pw); aspect-ratio: 4 / 5; cursor: pointer; }
+  .pic img { position: absolute; user-select: none; -webkit-user-select: none; }
+  .without, .with { inset: 0; width: 100%; height: 100%; }
+  /* its edges fade into the picture below, so a long shadow never stops at the border of the frame */
+  .with {
+    opacity: 0; transition: opacity 0.1s; pointer-events: none;
+    mask: linear-gradient(#000 84%, transparent), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect;
+  }
+
+  .item {
+    --rx: var(--rest-x); --ry: var(--rest-y); --turn: var(--rest-turn); --size: var(--rest-scale);
+    left: calc((var(--bx) - var(--bw) / 2) * 100%); top: calc((var(--by) - var(--bh) / 2) * 100%);
+    width: calc(var(--bw) * 100%); height: auto; max-width: none;
+    transform: translate(calc((var(--rx) - var(--bx)) / var(--bw) * 100%), calc((var(--ry) - var(--by)) / var(--bh) * 100%)) rotate(var(--turn)) scale(var(--size));
+    transition: transform 0.6s cubic-bezier(0.34, 1.28, 0.5, 1);
+    filter: drop-shadow(0 1rem 0.9rem color-mix(in srgb, var(--deep) 45%, transparent));
+    -webkit-touch-callout: none; cursor: grab; touch-action: pan-y;
+  }
+  .pair[data-on] .item { transform: none; }
+  .pair[data-on] .with { opacity: 1; transition: opacity 0.22s 0.5s; }
+  .pair[data-drag] .item { transition: none; cursor: grabbing; }
+  .pair[data-drag] .with { opacity: 0; transition: none; }
+
+  /* the sentence */
+  .say { container-type: inline-size; }
+  /* under a picture the words start where the veil is complete */
+  .inner { padding: calc(var(--fade) * 0.95) var(--gutter) clamp(2rem, 5cqi, 3rem); }
+  .sentence { font-size: min(var(--cap), calc((100cqi - 2 * var(--gutter)) / var(--fit))); line-height: 0.96; letter-spacing: -0.025em; padding-bottom: 1.4em; } /* room for the dropped word */
+  .name, .claim { display: block; }
+  .last { white-space: nowrap; }
+  .name a { text-decoration: none; }
+  .name a:hover { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.1em; }
+  .not {
+    position: relative; z-index: 2; border: 0; font: inherit; letter-spacing: inherit; line-height: 0.86;
+    padding: 0 0.14em 0.1em; margin: 0 0 0 0.02em; background: var(--white); color: var(--deep);
+    transform-origin: 0 100%; transition: transform 0.5s cubic-bezier(0.5, 0, 0.7, 1.25);
+  }
+  .not::after { content: ""; position: absolute; inset: min(-0.2em, -0.45rem); } /* finger-sized */
+  .not:hover { transform: rotate(-3deg); }
+  .not:focus-visible { outline: 0.06em solid var(--ink); outline-offset: 0.05em; }
+  .pair[data-on] .not { transform: translate(0.1em, 1.76em) rotate(7deg) scale(0.62); }
+  .pair[data-on] .not:hover { transform: translate(0.1em, 1.7em) rotate(2deg) scale(0.62); }
+
+  .more { display: grid; gap: 0.8rem; justify-items: start; }
+
+  /* text under the picture */
+  .pair { --pw: 100%; --cap: 5.5rem; --fade: clamp(2rem, 4vw, 3rem); }
+  .stage { background: var(--edge-left) left / 50.1% 100% no-repeat, var(--edge-right) right / 50% 100% no-repeat; }
+  .say { background: linear-gradient(var(--veil-in)), var(--edge-bottom) center / var(--pw) 100% no-repeat, linear-gradient(to right, var(--corner-left) 50%, var(--corner-right) 50%); }
+  .pic { margin-inline: auto; }
+  .say { margin-top: -1px; } /* no hairline where picture and text meet */
+  .column { grid-template-rows: auto 1fr; }
+  .tile { --gutter: clamp(0.85rem, 1.6vw, 1.75rem); --fade: 2rem; font-size: 1rem; }
+  .split { --pw: min(100vw, max(49svh, 20rem)); --cap: 7rem; }
+  .opening:not([data-on]) .item { touch-action: none; }
+  /* narrower than the screen: both sides melt into the field */
+  @media (min-width: 600px) { .split .without { mask: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); } }
+  @media not all and (min-width: 900px) and (min-aspect-ratio: 1/1) {
+    /* a strip of backdrop above the picture keeps the menu off the object */
+    .opening .stage {
+      --strip: 2.75rem; padding-top: var(--strip);
+      background: var(--edge-top) top / 100% calc(var(--strip) + 1px) no-repeat,
+        var(--edge-left) left bottom / 50.1% calc(100% - var(--strip)) no-repeat, var(--edge-right) right bottom / 50% calc(100% - var(--strip)) no-repeat;
+    }
+  }
+
+  /* text beside the picture */
+  @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+    .split { --pw: calc(0.8 * clamp(34rem, 100svh, min(66rem, 66vw))); --cap: 9rem; }
+    .split { --fade: 52%; isolation: isolate; }
+    .split .more { max-width: 56%; } /* small text stays where the veil is complete */
+    .split.right { grid-template-columns: 1fr auto; --beside: var(--beside-left); --edge: var(--edge-left); --toward: left; --away: right; --clear: 0 var(--pw); background: var(--corner-left); }
+    .split.left { grid-template-columns: auto 1fr; --beside: var(--beside-right); --edge: var(--edge-right); --toward: right; --away: left; --clear: var(--pw) 0; background: var(--corner-right); }
+    /* beside the picture its backdrop runs on; under the picture's edge lies the same column, so the two melt into each other */
+    .split .say { background: none; margin-top: 0; }
+    .split::before { content: ""; position: absolute; z-index: -2; inset: 0; margin-inline: var(--clear); background: var(--beside) top / 100% var(--ph) no-repeat, var(--edge) top / 100% var(--ph) no-repeat; }
+    /* the veil stays behind the words; the wall above them is left as dark as it is in the picture */
+    .split .inner { position: relative; padding-top: 2.5rem; }
+    .split .inner::before { content: ""; position: absolute; z-index: -1; inset: -12rem 0 0; background: linear-gradient(to var(--toward), var(--veil-in)); mask: linear-gradient(transparent, rgb(0 0 0 / 0.16) 3rem, rgb(0 0 0 / 0.5) 6rem, rgb(0 0 0 / 0.84) 9rem, #000 12rem); }
+    .split .stage { background: var(--beside) var(--away) top / 6400% var(--ph) no-repeat, var(--edge) top / 100% var(--ph) no-repeat, var(--edge-bottom); }
+    .split .without { mask: linear-gradient(to var(--away), transparent, #000 8%); }
+    .split.runs[data-on] .item { mask: linear-gradient(to var(--away), transparent, #000 14%); }
+    .split.right .stage { order: 2; }
+    .split .say { display: grid; align-items: end; }
+    .split.opening .say { align-items: stretch; }
+    .split.opening .inner { display: grid; grid-template-rows: auto 1fr; padding-top: clamp(6rem, 17svh, 11rem); }
+    .split.opening .more { align-content: end; max-width: min(23rem, 56%); }
+    .opening .item { --rx: 0; --ry: var(--open-y); --turn: 24deg; --size: var(--open-scale); }
+  }
+</style>
+
+<script>
+  import "../scripts/pair";
+</script>

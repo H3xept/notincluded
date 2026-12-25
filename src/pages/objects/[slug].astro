@@ -1,0 +1,221 @@
+---
+import Clip from "../../components/Clip.astro";
+import Pair from "../../components/Pair.astro";
+import Shelves from "../../components/Shelves.astro";
+import Viewer from "../../components/Viewer.astro";
+import { licence, links } from "../../config";
+import Page from "../../layouts/Page.astro";
+import { absolute, capital, collections, fieldStyle, hours, picture, plural, toneStyle, zipUrl, type Collection, type Item } from "../../lib/objects";
+
+export const getStaticPaths = () =>
+  collections.flatMap((collection) => collection.objects.map((object, i, all) => ({
+    params: { slug: object.slug },
+    props: { object, collection, previous: all.at(i - 1)!, next: all[(i + 1) % all.length]! },
+  })));
+
+interface Props { object: Item; collection: Collection; previous: Item; next: Item }
+const { object: o, collection, previous, next } = Astro.props;
+const details = Object.keys(o.images).filter((k) => /^detail\d+$/.test(k)).sort();
+// the first sentence sets the scene, the rest explains
+const [, opening, story] = /^(.+?[.?])\s+(.*)$/s.exec(o.story) ?? [null, o.story, ""];
+const near = [previous, next].filter((n, i, all) => n.slug !== o.slug && all.findIndex((x) => x.slug === n.slug) === i);
+const cut = o.item && `/derived/${o.slug}/item-${o.item.width}.webp`;
+const elsewhere = [["MakerWorld", links.makerworld], ["Printables", links.printables]].filter((l): l is [string, string] => l[1] !== null);
+
+const url = absolute(`/objects/${o.slug}`);
+const facts = {
+  name: o.name, description: o.seo.description, url, size: o.size,
+  image: ["hero", "without", "wide"].map((k) => absolute(picture(o, k).src.replace("-800", "-1600"))),
+};
+// nothing is for sale before a real print of it works
+const shop = o.printed ? links.shop : null;
+// search engines accept a product only with an offer; without one the free file is the thing on this page
+const thing = shop
+  ? {
+    "@type": "Product", ...facts, sku: o.slug, brand: { "@type": "Brand", name: "Not Included" }, color: o.color.name, material: "PLA",
+    offers: { "@type": "Offer", price: o.price_eur, priceCurrency: "EUR", availability: "https://schema.org/InStock", url: shop },
+  }
+  : {
+    "@type": "3DModel", ...facts, license: licence.url, isAccessibleForFree: true, contentUrl: absolute(zipUrl(o)), encodingFormat: "application/zip",
+    creator: { "@type": "Organization", name: "Not Included", url: absolute("/") },
+  };
+const trail = [["Not Included", "/"], [collection.name, collection.url], [o.name, `/objects/${o.slug}`]] as const;
+---
+<Page
+  title={o.seo.title}
+  description={o.seo.description}
+  image={`/derived/${o.slug}/og.jpg`}
+  imageAlt={`${o.name}, once without its ${o.equation[1]} and once complete`}
+  theme={o.backdrop}
+  headerInk={[o.tones.header, o.tones.menu, o.tones.ink]}
+  headerShade={o.shades}
+  graph={[thing, { "@type": "BreadcrumbList", itemListElement: trail.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: absolute(path) })) }]}
+>
+  <Pair object={o} layout="split" opening heading="h1">
+    <p class="lead">{capital(o.kind)}. {o.tagline}</p>
+  </Pair>
+
+  <div style={toneStyle(o)}>
+    <section class="sheet story" aria-labelledby="how">
+      <div class="words">
+        <div>
+          <p class="big">{opening}</p>
+          <p class="lead rest">{story}</p>
+        </div>
+        <div>
+          <h2 id="how">How it works</h2>
+          <p class="lead">{o.how}</p>
+        </div>
+      </div>
+      {o.clip && <div class="clip"><Clip object={o} /></div>}
+    </section>
+
+    {o.has.model && <section aria-label="3D view"><Viewer object={o} /></section>}
+
+    <section class="needs" aria-label="What you need and what it is">
+      <div class="bring">
+        <h2>You already have</h2>
+        {cut && <div class="cut"><img src={cut} width={o.item!.width} height={o.item!.height} alt="" loading="lazy" /></div>}
+        <p class="big thing">{capital(o.everyday)}</p>
+        <p><strong>What fits:</strong> {o.fits}</p>
+        {o.hardware && <p><strong>You also need:</strong> {o.hardware}.</p>}
+      </div>
+      <div class="object">
+        <h2>You are missing</h2>
+        <img {...picture(o, "wide")} sizes="(min-width: 900px) 50vw, 100vw" alt={`${o.name}, ${o.kind}`} loading="lazy" />
+        <dl>
+          <div><dt>Size</dt><dd>{o.size}</dd></div>
+          <div><dt>Colour</dt><dd>{o.color.name}</dd></div>
+          <div><dt>Material</dt><dd>Matte plastic (PLA), 3D-printed</dd></div>
+          <div><dt>Parts</dt><dd>{o.print.parts === 1 ? "One piece" : `${plural(o.print.parts, "part")}, no glue`}</dd></div>
+          <div><dt>Collection</dt><dd><a href={collection.url}>{collection.name}</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sheet assembly" aria-labelledby="assembly">
+      <div>
+        <h2 id="assembly" class="title">{o.print.parts > 1 ? "Put it together" : "Set it up"}</h2>
+        <ol>{o.assembly.map((a) => <li><p>{a}</p></li>)}</ol>
+      </div>
+      {details.length > 0 && (
+        <div class="details">
+          {details.map((k, i) => <img {...picture(o, k)} sizes="(min-width: 900px) 45vw, 100vw" alt={`${o.name}, close-up ${i + 1}`} loading="lazy" />)}
+        </div>
+      )}
+    </section>
+
+    <section class="sheet know" aria-labelledby="know">
+      <h2 id="know" class="title">Good to know</h2>
+      <ul>
+        {o.notes.map((n) => <li>{n}</li>)}
+        <li>Keep it out of hot cars and off the radiator. The plastic gets soft in the heat.</li>
+        <li>You can see the fine lines of the print. The pictures here are computer renders and do not show them in full.</li>
+        <li>It is a decorative object, not a toy. For ages 14 and above.</li>
+      </ul>
+    </section>
+
+    <section class="sheet get" aria-labelledby="get">
+      <h2 id="get" class="title">Get your own</h2>
+      <div class="ways">
+        {shop && (
+          <div>
+            <h3>Have it printed</h3>
+            <p>We print it in {o.color.name} and send it to you. {o.noun} not included.</p>
+            <a class="action" href={shop}>Buy it for €{o.price_eur}</a>
+          </div>
+        )}
+        <div>
+          <h3>Print it yourself</h3>
+          <p>The files are free. It takes about {hours(o.print.time_h)} and {Math.round(o.print.filament_g)} g of PLA, without supports. The pictures show {o.color.filament}.</p>
+          {!o.printed && <p>This design is new. We tested it on a computer, but we have not printed it yet.</p>}
+          <a class="action" href={zipUrl(o)} download>Download the STL files, {o.zip.mb} MB</a>
+          {links.kofi && <p>If you like it, you can <a href={links.kofi}>leave a tip on Ko-fi</a>.</p>}
+          <p>Licence: <a href={licence.url} rel="license">{licence.name}</a>. Share it with credit, do not sell it. <a href="/files">What your printer needs</a></p>
+          {elsewhere.map(([n, u]) => <p><a href={u}>{o.name} on {n}</a></p>)}
+        </div>
+        {!shop && (
+          <div>
+            <h3>No printer?</h3>
+            <p>We do not sell this one yet. Ask a friend who has a 3D printer, or look for a library or a makerspace near you.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  </div>
+
+  {near.length > 0 && (
+    <nav class="near" aria-label="Other objects">
+      {near.map((n, i) => (
+        <a class="fades" href={`/objects/${n.slug}`} style={fieldStyle(n)} rel={near.length === 2 && i === 0 ? "prev" : "next"}>
+          <img {...picture(n, "without")} sizes="(min-width: 760px) 50vw, 100vw" alt="" loading="lazy" />
+          <span class="label"><small>{near.length === 2 && i === 0 ? "Previous" : "Next"}</small><strong>{n.name}.</strong> {n.noun} not included.</span>
+        </a>
+      ))}
+    </nav>
+  )}
+  <Shelves collections={collections} />
+</Page>
+
+<style>
+  .big { font: 400 clamp(1.35rem, 2.5vw, 2.35rem)/1.16 var(--display); letter-spacing: -0.018em; text-wrap: pretty; }
+  h2:not(.title), h3 { font-size: clamp(1.15rem, 1.5vw, 1.4rem); }
+
+  .story { --ground: var(--base); --fore: var(--onBase); display: grid; gap: 3rem; }
+  .words { display: grid; gap: 3rem; align-content: space-between; }
+  .words .big { font-size: clamp(1.9rem, 4vw, 3.9rem); line-height: 1; margin-bottom: 0.7em; }
+  .words h2 { margin-bottom: 0.8em; }
+  .clip { width: min(100%, 26rem); }
+
+  .needs { display: grid; }
+  .needs > div { padding: clamp(2rem, 4vw, 3.5rem) var(--gutter); }
+  .bring { background: var(--white); color: var(--black); display: flex; flex-direction: column; gap: 0.8rem; }
+  .thing { margin-top: auto; }
+  .cut { flex: 1; display: grid; place-items: center; padding: 1.5rem 0; min-height: 16rem; }
+  .cut img { width: auto; height: auto; max-width: min(100%, 30rem); max-height: min(28rem, 60svh); }
+  .bring strong { font-weight: 600; }
+  .object { background: var(--pale); color: var(--deep); display: grid; gap: 1.5rem; align-content: start; }
+  .object img { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); height: auto; }
+  dl { display: grid; }
+  dl div { display: grid; grid-template-columns: minmax(6rem, 1fr) 3fr; gap: 1rem; padding: 0.8rem 0; border-top: 2px solid currentColor; }
+  dd { font-weight: 600; }
+
+  .assembly { --ground: var(--deep); --fore: var(--pale); display: grid; gap: 3rem; }
+  ol { counter-reset: n; margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; gap: 1.8rem; }
+  ol li { counter-increment: n; display: grid; grid-template-columns: 1.5em 1fr; font-size: clamp(1.2rem, 1.7vw, 1.55rem); line-height: 1.32; }
+  ol li::before { content: counter(n); font: 400 1.9em/0.9 var(--display); }
+  ol li p { grid-column: 2; padding-left: 1.2rem; }
+  .details { display: grid; align-content: start; }
+  .details img { width: 100%; height: auto; }
+
+  .know { --ground: var(--pale); --fore: var(--deep); display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+  .know li { padding: 0.95rem 0; border-top: 2px solid currentColor; font-size: clamp(1.125rem, 1.45vw, 1.35rem); text-wrap: pretty; }
+
+  .get { --ground: var(--base); --fore: var(--onBase); display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .ways { display: grid; gap: 2.5rem; }
+  .ways > div { display: grid; gap: 1rem; justify-items: start; align-content: start; max-width: 32em; }
+
+  .near { display: grid; }
+  .near a { --fade: 4rem; display: grid; grid-template-rows: auto 1fr; text-decoration: none; color: var(--ink); }
+  .near img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 40%; }
+  .label { position: relative; margin-top: -1px; padding: 1.4rem var(--gutter) 2.2rem; background: linear-gradient(var(--veil-in)), var(--edge-bottom); font: 400 clamp(1.3rem, 2.4vw, 2.2rem)/1.1 var(--display); letter-spacing: -0.02em; }
+  .label strong { font-weight: 400; }
+  .label small { display: block; font: 500 1rem/1.4 var(--text); letter-spacing: 0; margin-bottom: 0.4rem; }
+  .near a:hover strong { text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.12em; }
+  .near a:focus-visible { outline-offset: -8px; }
+
+  @media (min-width: 760px) {
+    .near:has(a + a) { grid-template-columns: 1fr 1fr; }
+    .near a:only-child { grid-template: none / 1fr 1fr; }
+    .near a:only-child .label { align-content: end; background: var(--edge-bottom); }
+    .ways { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .story { grid-template-columns: 1.25fr 1fr; gap: 5vw; }
+    .clip { justify-self: end; }
+    .needs { grid-template-columns: 1fr 1fr; }
+    .know { grid-template-columns: 1fr 1fr; gap: 5vw; }
+    .assembly { grid-template-columns: 1fr 1fr; gap: 5vw; padding-block: 0; padding-right: 0; }
+    .assembly > :first-child { padding-block: var(--band); position: sticky; top: 0; align-self: start; }
+  }
+</style>

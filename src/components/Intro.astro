@@ -1,0 +1,34 @@
+---
+/** The head of a collection: its name, its line, and one sentence with everything that is missing from it. */
+import type { Collection } from "../lib/objects";
+interface Props { collection: Collection; heading: "h1" | "h2" }
+const { collection: c, heading: H } = Astro.props;
+---
+<div class="intro">
+  <H class="name" id={`${c.slug}-name`}>{H === "h2" ? <a href={c.url}>{c.name}</a> : c.name}</H>
+  <p class="lead">{c.line} {c.about} <slot name="more" /></p>
+  <p class="list">
+    Not included:{" "}
+    {c.objects.map((o, i) => (
+      <Fragment><a href={`/objects/${o.slug}`} style={`--base:${o.tones.base};--onBase:${o.tones.onBase}`}>{o.missing}</a>{i < c.objects.length - 1 ? ", " : "."}</Fragment>
+    ))}
+  </p>
+</div>
+
+<style>
+  .name { font-size: clamp(2.1rem, 8.6vw, 11rem); line-height: 0.95; letter-spacing: -0.03em; }
+  .name a { text-decoration: none; }
+  .name a:hover { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.1em; }
+  .name + .lead { margin-top: clamp(1rem, 2vw, 1.75rem); }
+  .list {
+    font: 400 clamp(1.7rem, 4.3vw, 5.25rem)/1.06 var(--display); letter-spacing: -0.018em; text-wrap: pretty;
+    max-width: 19em; margin-top: clamp(2.5rem, 6vw, 5.5rem);
+  }
+  .list a { text-decoration-thickness: 0.07em; text-underline-offset: 0.09em; text-decoration-color: var(--line, var(--base)); }
+  /* the slab is one line high, so a wrapped link does not cover the line above it */
+  .list a:is(:hover, :focus-visible) {
+    background: linear-gradient(var(--base), var(--base)) 0 58% / 100% 0.98em no-repeat;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    color: var(--onBase); text-decoration-color: transparent; outline-color: transparent;
+  }
+</style>

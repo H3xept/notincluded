@@ -1,0 +1,54 @@
+---
+/** The object in 3D. three.js and the model load when the section comes near. */
+import type { Item } from "../lib/objects";
+interface Props { object: Item }
+const { object: o } = Astro.props;
+const parts = o.print.parts > 1;
+---
+<ni-viewer data-src={`/objects/${o.slug}/model.glb`} data-base={o.tones.base} data-deep={o.tones.deep} data-mount={o.mount} data-az={o.view.az} data-el={o.view.el} data-without={JSON.stringify(o.without ?? {})}>
+  <div class="view" tabindex="0" role="application" aria-label={`${o.name} in 3D. Drag or use the arrow keys to turn it, plus and minus to zoom.`}></div>
+  <p class="state" role="status">Loading the 3D model</p>
+  <div class="tools" hidden>
+    <button type="button" class="missing" aria-pressed="false">Put in the {o.equation[1]}</button>
+    {parts && <button type="button" class="apart" aria-pressed="false">Take it apart</button>}
+    <button type="button" class="home">Reset the view</button>
+  </div>
+</ni-viewer>
+
+<style>
+  ni-viewer { display: block; position: relative; height: min(100svh, 56rem); min-height: 30rem; background: var(--field); color: var(--onField); overflow: hidden; }
+  .view { position: absolute; inset: 0; cursor: grab; }
+  .view:active { cursor: grabbing; }
+  .view:focus-visible { outline: 4px solid var(--onField); outline-offset: -8px; }
+  .view :global(canvas) { width: 100%; height: 100%; touch-action: pan-y !important; }
+  .state { position: absolute; inset: auto 0 50%; text-align: center; pointer-events: none; }
+  .state:empty { display: none; }
+  .tools { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(1.25rem, 3vw, 2.5rem); display: flex; flex-wrap: wrap; gap: 0.5rem; pointer-events: none; }
+  .tools[hidden] { display: none; }
+  button { pointer-events: auto; border: 0; padding: 0.75rem 1.1rem 0.8rem; background: var(--deep); color: var(--pale); font: 400 clamp(0.95rem, 1.2vw, 1.1rem)/1.1 var(--display); }
+  button:hover { text-decoration: underline; }
+  button[aria-pressed="true"] { background: var(--white); color: var(--deep); }
+  button:focus-visible { outline: 3px solid var(--onField); outline-offset: 3px; }
+</style>
+
+<script>
+  class NiViewer extends HTMLElement {
+    connectedCallback() {
+      const near = new IntersectionObserver(async ([e]) => {
+        if (!e!.isIntersecting) return;
+        near.disconnect();
+        const state = this.querySelector(".state")!;
+        try {
+          const { mount } = await import("../scripts/viewer");
+          await mount(this);
+          state.textContent = "";
+        } catch (err) {
+          console.warn(err);
+          state.textContent = "The 3D view does not work in this browser. The pictures above show the same object.";
+        }
+      }, { rootMargin: "200px" });
+      near.observe(this);
+    }
+  }
+  customElements.define("ni-viewer", NiViewer);
+</script>

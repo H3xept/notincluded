@@ -1,0 +1,43 @@
+---
+/** Every download, one list per collection. */
+import { collections, hours, plural, zipUrl } from "../lib/objects";
+---
+<div class="lists">
+  {collections.map((c) => (
+    <section aria-labelledby={`files-${c.slug}`}>
+      <h2 id={`files-${c.slug}`}>{c.name}</h2>
+      <ul>
+        {c.objects.map((o) => (
+          <li style={`--base:${o.tones.base};--onBase:${o.tones.onBase}`}>
+            <a href={zipUrl(o)} download>
+              <span class="name">{o.name}</span>
+              <span class="facts">{hours(o.print.time_h)}, {Math.round(o.print.filament_g)} g, {plural(o.print.parts, "part")}</span>
+              <span class="get">Download zip, {o.zip.mb} MB</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); gap: 3.5rem 4vw; }
+  section { container-type: inline-size; }
+  h2 { font-size: clamp(1.15rem, 1.5vw, 1.4rem); padding-bottom: 1rem; }
+  ul { border-top: 3px solid currentColor; }
+  li { border-bottom: 3px solid currentColor; }
+  a { display: grid; gap: 0.3rem 1.2rem; align-items: baseline; padding: 0.9rem 0; text-decoration: none; transition: padding 0.25s cubic-bezier(0.3, 0, 0.1, 1); }
+  .name { font: 400 clamp(1.6rem, 2.5vw, 2.4rem)/1 var(--display); letter-spacing: -0.02em; }
+  .get { font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+  a:is(:hover, :focus-visible) { background: var(--base); color: var(--onBase); padding-inline: 1rem; }
+  @container (min-width: 30rem) {
+    a { grid-template-columns: 1fr auto; }
+    .name { grid-column: 1 / -1; }
+  }
+  @container (min-width: 60rem) {
+    a { grid-template-columns: 1fr 16rem 13rem; }
+    .name { grid-column: auto; }
+    .get { text-align: right; }
+  }
+</style>

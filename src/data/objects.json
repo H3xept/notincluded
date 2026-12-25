@@ -1,0 +1,2124 @@
+[
+ {
+  "slug": "lunch-break",
+  "collection": "desk-job",
+  "job": "noodles",
+  "name": "Lunch Break",
+  "missing": "noodles",
+  "equation": [
+   "ramen bowl",
+   "charging cable"
+  ],
+  "kind": "a cable holder for your desk",
+  "tagline": "The charging cable looks like noodles in a ramen bowl.",
+  "story": "This ramen bowl keeps your charging cable from sliding behind the desk. The coiled cable looks like noodles, and a pair of chopsticks holds the plug up where you can grab it. The egg and the fish cake on the rim keep the coil in place.",
+  "how": "Coil the cable loosely into the bowl and put the plug between the chopsticks. When you need the plug, pull it out and the rest of the cable follows. The other end leaves through a notch at the back, so you can charge while the cable is in the bowl. The egg and the fish cake lift off when you want to take the cable out.",
+  "fits": "Any USB cable of normal thickness (3 to 4.5 mm), 1 to 2 metres long.",
+  "size": "About 15 cm wide and 16 cm high",
+  "notes": [
+   "The bowl is light. Hold the rim when you pull out a lot of cable.",
+   "For fast chargers above 60 W, take most of the cable out of the bowl so that it stays cool.",
+   "Do not use it for food."
+  ],
+  "seo": {
+   "title": "Lunch Break: ramen bowl cable holder for your desk",
+   "description": "A small ramen bowl that keeps your charging cable tidy. The cable looks like noodles, and chopsticks hold the plug. 3D-printed, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Dark Red",
+   "hex": "#BB3D43",
+   "filament": "Bambu PLA Matte Dark Red"
+  },
+  "backdrop": "#CF565B",
+  "price_eur": 22,
+  "assembly": [
+   "Push the stem into the socket at the back of the bowl until it clicks.",
+   "Push the chopsticks on to the top of the stem until they click.",
+   "Lay the charger end of the cable in the notch at the back, coil the rest into the bowl.",
+   "Hook the egg over the notch and the fish cake over the rim on the left.",
+   "Press the cable between the tips, just below the plug."
+  ],
+  "everyday": "any 1-2 m USB cable",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_lunch-break.zip",
+   "mb": 3.9
+  },
+  "print": {
+   "time_h": 2.29,
+   "filament_g": 85.7,
+   "parts": 5
+  },
+  "view": {
+   "az": 8,
+   "el": 22
+  },
+  "without": {}
+ },
+ {
+  "slug": "night-shift",
+  "collection": "desk-job",
+  "job": "broom",
+  "name": "Night Shift",
+  "missing": "a broom",
+  "equation": [
+   "janitor",
+   "toothbrush"
+  ],
+  "kind": "a mini dustpan for your desk and keyboard",
+  "tagline": "The janitor uses your old toothbrush as a broom.",
+  "story": "This tired janitor sweeps the crumbs off your desk, with some help from you. He stands on a small dustpan, and your old toothbrush is his broom. The rest of the time he stands next to your screen with his headphones on.",
+  "how": "Press the handle of the toothbrush into his upper hand until it stops. It stays there with the bristles on the pan. To clean your desk or keyboard, take the brush out, sweep the crumbs into the pan and tip them into the bin.",
+  "fits": "Any adult toothbrush with a normal handle, 9 to 16 mm wide. Electric ones do not fit.",
+  "size": "About 12 cm wide and 10 cm high, without the toothbrush",
+  "notes": [
+   "The brush stands tall, so a knock at the top can tip him over.",
+   "If a very smooth handle slips, wind a rubber band around it.",
+   "Do not take the toothbrush back to the bathroom."
+  ],
+  "seo": {
+   "title": "Night Shift: mini desk dustpan and brush holder",
+   "description": "A tired janitor for your desk. Your old toothbrush becomes his broom, and he stands on a small dustpan for the crumbs. 3D-printed, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Night Blue",
+   "hex": "#435C86",
+   "filament": "Bambu PLA Matte Dark Blue"
+  },
+  "backdrop": "#8FA5C8",
+  "price_eur": 18,
+  "assembly": [
+   "Push the arm with the open palm into the shoulder next to the pan handle until it clicks.",
+   "Push the arm with the round mitten into the other shoulder until it clicks.",
+   "Stand the toothbrush in the pan with the bristles down and the neck in the lower mitten.",
+   "Press the handle lightly into the upper hand until it stops. To take the brush, pull its tail towards you."
+  ],
+  "everyday": "any adult toothbrush",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_night-shift.zip",
+   "mb": 4.6
+  },
+  "print": {
+   "time_h": 1.9,
+   "filament_g": 65.5,
+   "parts": 3
+  },
+  "view": {
+   "az": -27,
+   "el": 12
+  },
+  "without": {}
+ },
+ {
+  "slug": "home-office",
+  "collection": "desk-job",
+  "job": "sheets",
+  "name": "Home Office",
+  "missing": "the sheets",
+  "equation": [
+   "bed",
+   "sticky notes"
+  ],
+  "kind": "a sticky note holder for your desk",
+  "tagline": "A man in bed, with your sticky notes as his blanket.",
+  "story": "He joined the video call from bed, in a shirt and a tie. Your pad of sticky notes covers the rest of him. When the pad is used up, you see that he never put on trousers.",
+  "how": "Lay a square pad of sticky notes on him. You can write on the top note while it lies there. To take the note off, lift a corner at his feet and peel it towards his face.",
+  "fits": "Normal square sticky notes, 76 × 76 mm, up to 100 sheets.",
+  "size": "About 12 cm wide, 15 cm long and 6 cm high",
+  "notes": [
+   "Peel from a corner towards his face, so that the bed stays where it is.",
+   "The last sheet may come off together with the one above it."
+  ],
+  "seo": {
+   "title": "Home Office: funny sticky note holder for your desk",
+   "description": "A funny sticky note holder for your desk: a man in bed in a shirt and a tie, with your sticky notes as his blanket. 3D-printed, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Ice Blue",
+   "hex": "#A3D8E1",
+   "filament": "Bambu PLA Matte Ice Blue"
+  },
+  "backdrop": "#B9E2E9",
+  "price_eur": 17,
+  "assembly": [
+   "Lay the pad on him with the glue edge under his chin. Take off the backing first, if there is one.",
+   "Press on the glue edge for two seconds, so that the last sheet holds on to his shirt.",
+   "To take a note, lift a corner by his feet and fold it back towards his face."
+  ],
+  "everyday": "any pad of square sticky notes, 76 mm",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_home-office.zip",
+   "mb": 4.7
+  },
+  "print": {
+   "time_h": 2.97,
+   "filament_g": 115.7,
+   "parts": 1
+  },
+  "view": {
+   "az": 24,
+   "el": 42
+  },
+  "without": {}
+ },
+ {
+  "slug": "overtime",
+  "collection": "desk-job",
+  "job": "wheel",
+  "name": "Overtime",
+  "missing": "a wheel",
+  "equation": [
+   "hamster",
+   "roll of tape"
+  ],
+  "kind": "a tape dispenser for your desk",
+  "tagline": "The hamster runs when you pull the tape.",
+  "story": "Your roll of tape is the wheel for this hamster. Each time you pull off a strip, the roll turns and he has to run. The stand hooks over the edge of your desk, so you can pull and tear with one hand.",
+  "how": "The roll hangs on two small rollers, and these move his legs when the roll turns. Pull the tape straight down and tear it off on the teeth at the edge of the desk. The end of the tape sticks to the cutter, ready for the next strip.",
+  "fits": "Masking tape and other paper tape, up to 50 mm wide, on a roll with a large cardboard core (3 inches, about 76 mm). Not for plastic packing tape.",
+  "size": "About 11 cm wide and 14 cm high, without the tape",
+  "notes": [
+   "The teeth of the cutter are pointed. Keep your fingers off them.",
+   "Pull down, not towards you, or the stand slides."
+  ],
+  "seo": {
+   "title": "Overtime: funny hamster tape dispenser for your desk",
+   "description": "A hamster in a tie has to run whenever you pull a strip of tape. A funny 3D-printed tape dispenser that hooks over your desk, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Mandarin",
+   "hex": "#F99963",
+   "filament": "Bambu PLA Matte Mandarin Orange"
+  },
+  "backdrop": "#FBB288",
+  "price_eur": 19,
+  "assembly": [
+   "Slip the eyes of both rods over the round foot of one ribbed roller, long rod last. Slide the roller on the right pin.",
+   "Slide the second ribbed roller on the left pin and the grooved roller on the pin at the desk edge.",
+   "Hold both pairs of legs straight down and slip their shafts into the slots under the hamster, levers to the back.",
+   "Push the hamster on the square post and guide the two rod pins into the levers. Press the curved frame on the two upper pins.",
+   "Slide the cutter into its groove from the front and press the round cap on the lower pin. It locks the cutter.",
+   "Hook the stand over the edge of the desk. Lift the roll over the frame, push it back and let it hang."
+  ],
+  "everyday": "a roll of masking tape",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_overtime.zip",
+   "mb": 4.6
+  },
+  "print": {
+   "time_h": 3.3,
+   "filament_g": 99.7,
+   "parts": 12
+  },
+  "view": {
+   "az": 21,
+   "el": 10
+  },
+  "without": {}
+ },
+ {
+  "slug": "water-cooler",
+  "collection": "desk-job",
+  "job": "water",
+  "name": "Water Cooler",
+  "missing": "water",
+  "equation": [
+   "office cooler",
+   "water bottle"
+  ],
+  "kind": "a self-watering bottle holder for your plant",
+  "tagline": "It looks like the water cooler at the office.",
+  "story": "Put this in your plant pot before you leave for the weekend. The tank is an ordinary water bottle, and the soil gets a little water at a time. The man leaning on the cooler is on his break.",
+  "how": "The bottle stands upside down in a small cup and keeps the cup full until the bottle is empty. A cotton string carries the water from the cup into the soil. If the soil stays too dry, add more string.",
+  "fits": "Any small plastic water bottle, 0.25 to 0.5 litres.",
+  "size": "About 12 cm wide and 11 cm high, without the bottle",
+  "notes": [
+   "For plant pots of 22 cm or more, with a saucer.",
+   "Half a litre should last about a week. Watch it for a day before you go on holiday.",
+   "Do not drink the water from the bottle."
+  ],
+  "seo": {
+   "title": "Water Cooler: self-watering bottle holder for plants",
+   "description": "A tiny office water cooler for your plant pot. An upside-down bottle waters the plant through a string while you are away. 3D-printed, free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Bone White",
+   "hex": "#E0D9CB",
+   "filament": "Bambu PLA Matte Bone White"
+  },
+  "backdrop": "#D9CDB8",
+  "price_eur": 24,
+  "assembly": [
+   "Click the four stakes into the foot from below.",
+   "Wet the string. Pull it halfway through the eye of a front stake, so that it hangs double.",
+   "Feed both ends up through the hole in the drip tray, into the tap and out at the top of the cooler.",
+   "Pass the ends through the hole in the wall of the cup, down to its floor. Lower the cup into the cooler.",
+   "Press the cooler into the soil until the foot lies flat. The pot should measure 22 cm or more.",
+   "Fill the bottle. Lay a folded sticky note over the open mouth and hold its two ends against the neck.",
+   "Turn the bottle over, lower the neck into the cup, pull the note out and let the bottle down.",
+   "Mark the water level with a pen. After a day, add a strand if the soil is dry or remove one if it is wet."
+  ],
+  "everyday": "any small PET water bottle",
+  "hardware": "50 cm of 2 mm cotton kitchen string, or a thin strip of an old T-shirt",
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_water-cooler.zip",
+   "mb": 5.1
+  },
+  "print": {
+   "time_h": 4.23,
+   "filament_g": 163.8,
+   "parts": 6
+  },
+  "view": {
+   "az": -25,
+   "el": 11
+  },
+  "without": {
+   "prop:stalk1": [
+    0.000944,
+    0.000329,
+    1.6e-05,
+    0.0,
+    -1.6e-05,
+    9.4e-05,
+    -0.000995,
+    0.0,
+    -0.000329,
+    0.00094,
+    9.4e-05,
+    0.0,
+    -0.001295,
+    -0.000362,
+    0.000371,
+    1.0
+   ],
+   "prop:blade1": [
+    0.000205,
+    0.000952,
+    0.000228,
+    0.0,
+    -0.000228,
+    0.000273,
+    -0.000935,
+    0.0,
+    -0.000952,
+    0.000139,
+    0.000273,
+    0.0,
+    0.050948,
+    0.170588,
+    -0.014609,
+    1.0
+   ],
+   "prop:stalk2": [
+    0.000982,
+    0.000187,
+    9e-06,
+    0.0,
+    -9e-06,
+    9.1e-05,
+    -0.000996,
+    0.0,
+    -0.000187,
+    0.000978,
+    9.1e-05,
+    0.0,
+    -0.000745,
+    -0.000114,
+    0.000363,
+    1.0
+   ],
+   "prop:blade2": [
+    0.00036,
+    0.000879,
+    0.000312,
+    0.0,
+    -0.000312,
+    0.000429,
+    -0.000848,
+    0.0,
+    -0.000879,
+    0.000208,
+    0.000429,
+    0.0,
+    0.024764,
+    0.132562,
+    -0.012078,
+    1.0
+   ],
+   "prop:stalk3": [
+    0.000948,
+    -0.000318,
+    -1.1e-05,
+    0.0,
+    1.1e-05,
+    6.8e-05,
+    -0.000998,
+    0.0,
+    0.000318,
+    0.000946,
+    6.8e-05,
+    0.0,
+    0.001907,
+    0.00365,
+    0.000405,
+    1.0
+   ],
+   "prop:blade3": [
+    0.000258,
+    -0.000953,
+    -0.000158,
+    0.0,
+    0.000158,
+    0.000203,
+    -0.000966,
+    0.0,
+    0.000953,
+    0.000225,
+    0.000203,
+    0.0,
+    -0.034074,
+    0.156021,
+    -0.007243,
+    1.0
+   ],
+   "prop:stalk4": [
+    0.000975,
+    -0.000221,
+    -1.1e-05,
+    0.0,
+    1.1e-05,
+    9.8e-05,
+    -0.000995,
+    0.0,
+    0.000221,
+    0.00097,
+    9.8e-05,
+    0.0,
+    0.001059,
+    0.00144,
+    0.000471,
+    1.0
+   ],
+   "prop:blade4": [
+    0.000395,
+    -0.000878,
+    -0.000269,
+    0.0,
+    0.000269,
+    0.000391,
+    -0.00088,
+    0.0,
+    0.000878,
+    0.000276,
+    0.000391,
+    0.0,
+    -0.008722,
+    0.105716,
+    -0.003883,
+    1.0
+   ],
+   "prop:stalk5": [
+    0.000978,
+    0.000209,
+    -9e-06,
+    0.0,
+    9e-06,
+    -8.4e-05,
+    -0.000996,
+    0.0,
+    -0.000209,
+    0.000974,
+    -8.4e-05,
+    0.0,
+    -0.001794,
+    0.008982,
+    -0.000725,
+    1.0
+   ],
+   "prop:blade5": [
+    0.000557,
+    0.000811,
+    -0.000179,
+    0.0,
+    0.000179,
+    -0.000328,
+    -0.000928,
+    0.0,
+    -0.000811,
+    0.000485,
+    -0.000328,
+    0.0,
+    0.085095,
+    0.1716,
+    0.034381,
+    1.0
+   ],
+   "prop:stalk6": [
+    0.000986,
+    -0.000168,
+    1e-05,
+    0.0,
+    -1e-05,
+    -0.000122,
+    -0.000992,
+    0.0,
+    0.000168,
+    0.000978,
+    -0.000122,
+    0.0,
+    0.001886,
+    0.014183,
+    -0.00137,
+    1.0
+   ],
+   "prop:blade6": [
+    0.000653,
+    -0.000714,
+    0.000252,
+    0.0,
+    -0.000252,
+    -0.000519,
+    -0.000817,
+    0.0,
+    0.000714,
+    0.000469,
+    -0.000519,
+    0.0,
+    -0.05575,
+    0.20294,
+    0.040504,
+    1.0
+   ]
+  }
+ },
+ {
+  "slug": "comb-over",
+  "collection": "desk-job",
+  "job": "hair",
+  "name": "Comb-Over",
+  "missing": "hair",
+  "equation": [
+   "bald clerk",
+   "pencil and sharpener"
+  ],
+  "kind": "a pencil sharpener holder for your desk",
+  "tagline": "The pencil shavings become his hair.",
+  "story": "He is bald until you sharpen a pencil. Then the shavings come out on top of his head as a comb-over. The crumbs collect on his shoulders like dandruff.",
+  "how": "Slide a small metal sharpener into the back of his head. Put a pencil in his ear and turn it. When his shoulders are full, take the pencil out and tip him forward to empty them. You can leave the pencil in his ear when you do not need it.",
+  "fits": "Any normal pencil, and the common small metal sharpener with one hole, about 25 × 15 mm.",
+  "size": "About 8 cm wide and 10 cm high",
+  "notes": [
+   "The sharpener has a blade. Keep him away from children."
+  ],
+  "seo": {
+   "title": "Comb-Over: funny pencil sharpener holder for your desk",
+   "description": "Put a pencil in his ear and turn: the shavings become his hair. A funny 3D-printed holder for a small metal pencil sharpener, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Grass Green",
+   "hex": "#61C680",
+   "filament": "Bambu PLA Matte Grass Green"
+  },
+  "backdrop": "#72CB8D",
+  "price_eur": 19,
+  "assembly": [
+   "Slide the sharpener into the back of his head. The blade faces up, and the round hole faces the ear with the big opening.",
+   "Put the pencil in that ear and push until it sits in the sharpener.",
+   "Hold him by the waist and turn the pencil clockwise. Lay the shaving over with a finger.",
+   "Leave the pencil in his ear. To empty the shoulders, take it out and tip him forward."
+  ],
+  "everyday": "any pencil and a small metal wedge sharpener",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail3": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_comb-over.zip",
+   "mb": 3.5
+  },
+  "print": {
+   "time_h": 1.6,
+   "filament_g": 65.6,
+   "parts": 1
+  },
+  "view": {
+   "az": -11,
+   "el": 12
+  },
+  "without": {}
+ },
+ {
+  "slug": "all-hands",
+  "collection": "desk-job",
+  "job": "screen",
+  "name": "All Hands",
+  "missing": "a screen",
+  "equation": [
+   "meeting",
+   "phone"
+  ],
+  "kind": "a phone stand for your desk",
+  "tagline": "Your phone is the big screen in a boring meeting.",
+  "story": "Five tired colleagues sit at a long table and wait for somebody to turn on the screen. The screen is your phone. Two of them are already asleep, and one is looking into an empty cup.",
+  "how": "Lean your phone against the wall of the meeting room, on its side or upright. It stands at a good angle for a video call, a recipe or a timer, and the heads do not cover the screen. When the phone stands upright, the charging cable goes out through a small door in the back.",
+  "fits": "Almost any phone with its case on, 68 to 82 mm wide and up to 13 mm thick.",
+  "size": "About 11 cm wide, 16 cm deep and 9 cm high",
+  "notes": [
+   "It can slide a little on a very smooth desk. A desk mat helps.",
+   "Take the phone off before you move the stand."
+  ],
+  "seo": {
+   "title": "All Hands: funny phone stand for your desk",
+   "description": "Five tired colleagues at a long table, and your phone is the screen on the wall. A funny 3D-printed phone stand for the office, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Latte",
+   "hex": "#D3B7A7",
+   "filament": "Bambu PLA Matte Latte Brown"
+  },
+  "backdrop": "#CFC0B5",
+  "price_eur": 24,
+  "assembly": [
+   "Put the meeting room on the desk, table towards you.",
+   "Stand the phone on the ledge, on its side or upright.",
+   "To charge it upright, pass the cable through the gap in the ledge and out of the small door in the back."
+  ],
+  "everyday": "any phone",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_all-hands.zip",
+   "mb": 9.7
+  },
+  "print": {
+   "time_h": 3.31,
+   "filament_g": 115.6,
+   "parts": 1
+  },
+  "view": {
+   "az": 9,
+   "el": 28
+  },
+  "without": {}
+ },
+ {
+  "slug": "results",
+  "collection": "desk-job",
+  "job": "results",
+  "name": "Results",
+  "missing": "results",
+  "equation": [
+   "presenter",
+   "six pens"
+  ],
+  "kind": "a pen holder for your desk",
+  "tagline": "Six pens make a chart that always goes up.",
+  "story": "Your pens are the bars of this sales chart. From the front the chart goes up. From behind it goes down, and you can see that the presenter has his fingers crossed.",
+  "how": "Put one pen or pencil into each of the six columns. The bottom of each column is a little higher than the one before, so even pens of the same length make a rising chart.",
+  "fits": "Six pens or pencils, thin or thick (6 to 14 mm).",
+  "size": "About 17 cm wide and 12 cm high, without the pens",
+  "notes": [
+   "Put the pens in with the tip down.",
+   "Lift it by the columns, not by the pointer."
+  ],
+  "seo": {
+   "title": "Results: funny pen holder for your desk",
+   "description": "Six pens become the rising bars of a chart, and a tired presenter points at them. A funny 3D-printed pen holder for the office, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Nardo Grey",
+   "hex": "#757575",
+   "filament": "Bambu PLA Matte Nardo Gray"
+  },
+  "backdrop": "#B2B2B2",
+  "price_eur": 19,
+  "assembly": [
+   "Stand it on the desk with the chart facing your visitors.",
+   "Drop one pen into each column, tip down.",
+   "Stand it with its back to a wall if nobody should see the other side."
+  ],
+  "everyday": "any six pens or pencils",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_results.zip",
+   "mb": 3.1
+  },
+  "print": {
+   "time_h": 3.86,
+   "filament_g": 98.9,
+   "parts": 1
+  },
+  "view": {
+   "az": -18,
+   "el": 13
+  },
+  "without": {}
+ },
+ {
+  "slug": "bright-idea",
+  "collection": "desk-job",
+  "job": "light",
+  "name": "Bright Idea",
+  "missing": "light",
+  "equation": [
+   "desk lamp",
+   "yellow note"
+  ],
+  "kind": "a note holder for your desk",
+  "tagline": "A yellow sticky note is the light of this lamp.",
+  "story": "This desk lamp holds paper instead of a bulb. With a yellow sticky note in the shade, it looks as if the lamp is on. It also holds lists and sheets up to A5, so you can put them next to your screen and read them while you type.",
+  "how": "Push a note into the shade with one hand, and a small roller inside holds it. To take the note out, lift the roller with a fingertip. The arms click into place, so you can set the note at the height and angle you like.",
+  "fits": "Sticky notes and any sheet of paper up to A5, one to ten at a time.",
+  "size": "About 14 cm wide and 17 cm high",
+  "notes": [
+   "It is not an electric lamp. Never put a bulb or a candle in it.",
+   "Hold the foot when you move the arms.",
+   "Do not hang keys or headphones on it."
+  ],
+  "seo": {
+   "title": "Bright Idea: note holder shaped like a desk lamp",
+   "description": "A note holder that looks like a small desk lamp. Put a yellow sticky note in the shade and the lamp looks switched on. 3D-printed, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Banker's Green",
+   "hex": "#68724D",
+   "filament": "Bambu PLA Matte Dark Green"
+  },
+  "backdrop": "#8F9A74",
+  "price_eur": 22,
+  "assembly": [
+   "Turn the shade upside down and drop the roller in behind the bar. Tip the shade until the roller rolls over the bar and lies between the two cheeks.",
+   "Fold the two arms together, push the pins of the lower arm into the elbow, and open the arms until they click.",
+   "Hold the shade in line with the upper arm, push it on, and turn it down.",
+   "Lay the lower arm flat to the back of the foot, push it in, and lift the lamp up.",
+   "Push a sheet into the slot in the shade. To take it out, lift the roller with a fingertip and pull.",
+   "For the beam in the picture, cut an A5 sheet to 42 mm at the top and 86 mm at the bottom, round off the wide end, and curl it once over the edge of the desk."
+  ],
+  "everyday": "a yellow note or any sheet of paper",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_bright-idea.zip",
+   "mb": 2.0
+  },
+  "print": {
+   "time_h": 2.83,
+   "filament_g": 100.3,
+   "parts": 5
+  },
+  "view": {
+   "az": 24,
+   "el": 15
+  },
+  "without": {
+   "part:base": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "part:lower_arm": [
+    0.000985,
+    0.000174,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    -0.000174,
+    0.000985,
+    0.0,
+    0.0,
+    0.004862,
+    0.000425,
+    0.0,
+    1.0
+   ],
+   "part:upper_arm": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    -0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.01327,
+    -0.006188,
+    -0.0,
+    1.0
+   ],
+   "part:shade": [
+    0.000766,
+    0.000643,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    -0.000643,
+    0.000766,
+    0.0,
+    0.0,
+    0.092761,
+    0.000363,
+    0.0,
+    1.0
+   ],
+   "part:roller": [
+    0.000766,
+    0.000643,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    -0.000643,
+    0.000766,
+    0.0,
+    0.0,
+    0.093458,
+    3.8e-05,
+    -0.00025,
+    1.0
+   ]
+  }
+ },
+ {
+  "slug": "sock-eater",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Sock Eater",
+  "missing": "one odd sock",
+  "equation": [
+   "monster",
+   "sock"
+  ],
+  "kind": "a wall holder for lost socks",
+  "tagline": "Your odd sock becomes the monster's tongue.",
+  "story": "Hang this monster on the wall near your washing machine. When a sock comes out without its partner, push it into the mouth. It stays there until the other one turns up.",
+  "how": "Push the sock in under the teeth and let go. The teeth are a loose roller, so they hold tighter when somebody pulls on the sock. To take the sock out, push the teeth back with one finger.",
+  "fits": "Any adult sock, thin or thick.",
+  "size": "About 12 cm wide and 12 cm high",
+  "notes": [
+   "Check that the nail or screw sits firmly in the wall."
+  ],
+  "seo": {
+   "title": "Sock Eater: lost sock holder for the laundry room",
+   "description": "A monster for the laundry room wall. It holds your odd sock as its tongue until the other one turns up. 3D-printed lost sock holder, free print files."
+  },
+  "mount": "wall",
+  "color": {
+   "name": "Cobalt",
+   "hex": "#2F5BE8",
+   "filament": "Bambu PLA Matte Marine Blue"
+  },
+  "backdrop": "#5B82F2",
+  "price_eur": 18,
+  "assembly": [
+   "Drop the roller of teeth into the mouth from the back.",
+   "Hang the head on the nail. The wall now keeps the teeth in.",
+   "Push the cuff of the sock in over the lower lip, then let go."
+  ],
+  "everyday": "any adult sock",
+  "hardware": "one nail or screw with a head of 6-8 mm, or two adhesive strips",
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_sock-eater.zip",
+   "mb": 3.4
+  },
+  "print": {
+   "time_h": 2.18,
+   "filament_g": 100.0,
+   "parts": 2
+  },
+  "view": {
+   "az": 24,
+   "el": 6
+  },
+  "without": {}
+ },
+ {
+  "slug": "choir",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Choir",
+  "missing": "one pencil",
+  "equation": [
+   "choir",
+   "pencil"
+  ],
+  "kind": "a hand-cranked automaton for your desk",
+  "tagline": "Turn the crank and six singers rise and fall.",
+  "story": "An ordinary pencil drives this small machine. Put it in, turn the crank, and the six singers move up and down one after the other. They make no sound, which is probably for the best.",
+  "how": "The pencil goes through six wheels under the singers. A pencil has six sides, and each wheel sits one side further round than the last, so the singers do not all move at the same time. You can take the pencil out again and write with it.",
+  "fits": "Any ordinary pencil with six sides, 15 to 19 cm long.",
+  "size": "About 11 cm wide and 11 cm high, without the pencil",
+  "notes": [
+   "Use a blunt pencil, or turn the tip to the wall.",
+   "No batteries and no sound."
+  ],
+  "seo": {
+   "title": "Choir: 3D-printed automaton that runs on a pencil",
+   "description": "Turn the crank and six little singers rise and fall in a wave. The shaft inside is an ordinary pencil. A 3D-printed automaton, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Tomato",
+   "hex": "#DB4631",
+   "filament": "Bambu PLA Matte Scarlet Red"
+  },
+  "backdrop": "#EB705B",
+  "price_eur": 24,
+  "assembly": [
+   "Stand the six singers in the stage. At this point they are all at the same height.",
+   "Push the crank on to the pencil from the tip, so that 13 to 14 cm of pencil stay free in front of it.",
+   "Set the cams in the six bays from the front, dot down. The holes line up by themselves.",
+   "Push the pencil in from the right through the first cam. Turn the crank by one face. Push through the next cam. Repeat.",
+   "Slide the pencil home until the crank almost touches the box."
+  ],
+  "everyday": "any hexagonal pencil",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_choir.zip",
+   "mb": 14.8
+  },
+  "print": {
+   "time_h": 3.54,
+   "filament_g": 114.7,
+   "parts": 14
+  },
+  "view": {
+   "az": 29,
+   "el": 13
+  },
+  "without": {
+   "part:cam": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0434,
+    -0.0,
+    1.0
+   ],
+   "part:singer_bun": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    -0.0106,
+    -0.0,
+    1.0
+   ],
+   "part:cam#1": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.017,
+    0.0434,
+    -0.0,
+    1.0
+   ],
+   "part:singer_bowl": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    -0.0081,
+    -0.0,
+    1.0
+   ],
+   "part:cam#2": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.001,
+    -0.0,
+    0.0,
+    0.034,
+    0.0434,
+    0.0,
+    1.0
+   ],
+   "part:singer_moustache": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    -0.0031,
+    -0.0,
+    1.0
+   ],
+   "part:cam#3": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.051,
+    0.0434,
+    -0.0,
+    1.0
+   ],
+   "part:singer_curls": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    -0.0006,
+    -0.0,
+    1.0
+   ],
+   "part:cam#4": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.001,
+    -0.0,
+    0.0,
+    0.068,
+    0.0434,
+    0.0,
+    1.0
+   ],
+   "part:singer_quiff": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    -0.0031,
+    -0.0,
+    1.0
+   ],
+   "part:cam#5": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.085,
+    0.0434,
+    -0.0,
+    1.0
+   ],
+   "part:singer_parting": [
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.001,
+    0.0,
+    0.0,
+    0.001,
+    0.0,
+    0.0,
+    0.0,
+    -0.0081,
+    -0.0,
+    1.0
+   ],
+   "part:crank": [
+    -0.0,
+    0.001,
+    0.0,
+    0.0,
+    -0.000906,
+    -0.0,
+    0.000423,
+    0.0,
+    0.000423,
+    0.0,
+    0.000906,
+    0.0,
+    0.042702,
+    -0.0535,
+    0.024061,
+    1.0
+   ]
+  }
+ },
+ {
+  "slug": "cascade",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Cascade",
+  "missing": "necklaces",
+  "equation": [
+   "cliff",
+   "necklaces"
+  ],
+  "kind": "a necklace holder with room for a ring",
+  "tagline": "Your necklaces are the waterfall.",
+  "story": "This mountain keeps your necklaces out of the drawer. They hang side by side on the rock, so they do not get knotted. From the front, the chains look like water running down.",
+  "how": "Hang each necklace on one of the three spikes behind the top edge and let the chain run down the front. The ends lie in the pool at the bottom, and there is room for a ring or two as well.",
+  "fits": "One to five fine necklaces, 40 to 50 cm long.",
+  "size": "About 12 cm wide and 17 cm high",
+  "notes": [
+   "It is light. Do not hang bags or heavy beads on it.",
+   "Keep necklaces out of reach of small children."
+  ],
+  "seo": {
+   "title": "Cascade: necklace holder stand shaped like a waterfall",
+   "description": "A necklace holder shaped like a small mountain. Hang your necklaces on it and the chains look like a waterfall. 3D-printed, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Slate",
+   "hex": "#5B6579",
+   "filament": "Bambu PLA Basic Blue Grey"
+  },
+  "backdrop": "#A9B4C2",
+  "price_eur": 24,
+  "assembly": [
+   "Stand the cliff on a flat shelf or dresser.",
+   "Lower a closed necklace into the pool, then lead it up the channel and hook the loop over a rock spike.",
+   "Add the next necklace on the next spike. Two fit on each outer spike."
+  ],
+  "everyday": "one to five chain necklaces",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_cascade.zip",
+   "mb": 9.2
+  },
+  "print": {
+   "time_h": 5.96,
+   "filament_g": 165.2,
+   "parts": 1
+  },
+  "view": {
+   "az": 8,
+   "el": 9
+  },
+  "without": {}
+ },
+ {
+  "slug": "night-watch",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Night Watch",
+  "missing": "your house key",
+  "equation": [
+   "mouse knight",
+   "house key"
+  ],
+  "kind": "a key holder for the hallway",
+  "tagline": "A mouse knight who uses your house key as a sword.",
+  "story": "Put your key here when you come home, and you know where it is in the morning. The mouse stands by the front door with both paws on the key, like a knight with a sword.",
+  "how": "Lower the key into the slot in front of him. A small spring inside holds it upright under his paws. When you leave, lift the key straight out.",
+  "fits": "A normal flat house key, also with a plastic head. Old keys with a round shaft do not fit.",
+  "size": "About 7 cm wide and 10 cm high",
+  "notes": [
+   "Do not put him where the key can be seen or reached from outside."
+  ],
+  "seo": {
+   "title": "Night Watch: mouse knight key holder for the hallway",
+   "description": "A small mouse knight guards your front door, and your house key is his sword. A 3D-printed key holder for the hallway, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Midnight Green",
+   "hex": "#235056",
+   "filament": "any matte PLA in midnight green or dark teal"
+  },
+  "backdrop": "#4A7F84",
+  "price_eur": 17,
+  "assembly": [
+   "Stand him near the front door.",
+   "Lower the key into the slot, teeth to either side, until it touches the floor of the plinth.",
+   "Lift it straight up when you leave."
+  ],
+  "everyday": "your house key",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_night-watch.zip",
+   "mb": 6.7
+  },
+  "print": {
+   "time_h": 2.22,
+   "filament_g": 100.9,
+   "parts": 1
+  },
+  "view": {
+   "az": -28,
+   "el": 6
+  },
+  "without": {}
+ },
+ {
+  "slug": "peeper",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Peeper",
+  "missing": "one marble",
+  "equation": [
+   "pebble",
+   "marble"
+  ],
+  "kind": "a desk creature that opens one eye",
+  "tagline": "Press its head and it looks at you.",
+  "story": "This pebble sleeps on your desk until somebody presses its head. Then it opens one eye, which is a real glass marble. When you let go, it goes back to sleep.",
+  "how": "Press the head and the eyelids open. When you let go, a rubber band inside closes them again. The marble sits on the end of the tail, so you can pull the tail out and put in a marble of another colour.",
+  "fits": "One ordinary glass marble, 16 mm across, and one small rubber band, 5.5 to 6 cm long when it lies flat.",
+  "size": "About 6 cm wide and 6 cm high",
+  "notes": [
+   "Keep the marble and the rubber band away from small children. They can be swallowed."
+  ],
+  "seo": {
+   "title": "Peeper: desk creature with a real marble eye",
+   "description": "A small desk creature that looks like a sleeping pebble. Press its head and it opens one eye, a real glass marble. 3D-printed, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Lilac",
+   "hex": "#A58BD0",
+   "filament": "Bambu PLA Matte Lilac Purple"
+  },
+  "backdrop": "#BBA5DF",
+  "price_eur": 24,
+  "assembly": [
+   "Lay the left cheek down with its axle and posts pointing up. Drop the wide eyelid over the axle, then the narrow one.",
+   "Press the right cheek onto the two posts. The eyelids now swing between the cheeks.",
+   "Shut the eyelids and push the pin of one leg through each cheek. The pin passes both eyelid slots.",
+   "Hook the rubber band under one leg, lead it over both cheeks and hook it under the other leg.",
+   "Tip the mechanism back, lower it into the body with the eye first, and push it down until it clicks.",
+   "Press the head onto the two legs until it clicks.",
+   "Push the marble into the fingers of the tail, then push the tail into the back. Pull the tail to change the marble."
+  ],
+  "everyday": "one glass marble and one rubber band",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_peeper.zip",
+   "mb": 2.4
+  },
+  "print": {
+   "time_h": 1.97,
+   "filament_g": 53.7,
+   "parts": 9
+  },
+  "view": {
+   "az": 10,
+   "el": 10
+  },
+  "without": {}
+ },
+ {
+  "slug": "button-moth",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Button Moth",
+  "missing": "four spare buttons",
+  "equation": [
+   "moth",
+   "buttons"
+  ],
+  "kind": "a wall decoration made for spare buttons",
+  "tagline": "Its eyes are the spare buttons from your shirts.",
+  "story": "New shirts and coats often come with a spare button in a small bag, and most of these buttons are never used. This moth has four empty eyes that are made for them. The buttons do not have to match.",
+  "how": "Press a button into each eye from the front. Three small claws hold it, the way a ring holds a stone. To change a button, push it out from behind. The wings stand a little off the wall, so they throw a shadow.",
+  "fits": "Two coat buttons (18 to 25 mm) and two shirt buttons (10 to 15 mm). Flat ones with holes, not the kind with a loop at the back.",
+  "size": "About 24 cm wide and 17 cm high",
+  "notes": [
+   "Hang it higher than small children can reach. Buttons can be swallowed."
+  ],
+  "seo": {
+   "title": "Button Moth: moth wall decor for your spare buttons",
+   "description": "A large moth for the wall. Its four empty eyes are made for the spare buttons that came with your shirts and coats. 3D-printed, with free print files."
+  },
+  "mount": "wall",
+  "color": {
+   "name": "Aubergine",
+   "hex": "#642350",
+   "filament": "Bambu PLA Matte Plum"
+  },
+  "backdrop": "#955580",
+  "price_eur": 24,
+  "assembly": [
+   "Push a wing into each side of the body until it clicks.",
+   "Push the antennae into the top of the head.",
+   "Lay the moth on a table and press the buttons into the claws from the front, large ones on top.",
+   "Hang the body on the nail. To change an eye, push the button out from behind."
+  ],
+  "everyday": "four spare buttons from shirts and coats",
+  "hardware": "one nail or screw with a head of 6-8 mm, or two adhesive strips",
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_button-moth.zip",
+   "mb": 23.0
+  },
+  "print": {
+   "time_h": 3.25,
+   "filament_g": 61.4,
+   "parts": 4
+  },
+  "view": {
+   "az": 14,
+   "el": 5
+  },
+  "without": {}
+ },
+ {
+  "slug": "rubber-band",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "The Rubber Band",
+  "missing": "four rubber bands",
+  "equation": [
+   "duo",
+   "rubber bands"
+  ],
+  "kind": "two musicians for your desk",
+  "tagline": "Their strings are rubber bands, and you can pluck them.",
+  "story": "The shoebill plays the double bass and the walrus plays the banjo. Both instruments need strings, and rubber bands from your kitchen drawer will do. The notes depend on which ones you find.",
+  "how": "Stretch two rubber bands over the pins of each instrument and pluck them with one finger. Short, tight bands sound higher than long ones, so the banjo sounds higher than the bass. Both are quiet.",
+  "fits": "Four ordinary rubber bands, 5 to 8 cm long when they lie flat.",
+  "size": "About 12 cm high",
+  "notes": [
+   "Throw cracked rubber bands away. They can snap.",
+   "Pluck the strings, do not pull them. The musicians are light."
+  ],
+  "seo": {
+   "title": "The Rubber Band: desk decor with strings you can pluck",
+   "description": "A shoebill plays the double bass and a walrus plays the banjo. Your rubber bands are the strings, and you can pluck them. 3D-printed, free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Mustard",
+   "hex": "#E8C233",
+   "filament": "Bambu PLA Matte Lemon Yellow"
+  },
+  "backdrop": "#B07A12",
+  "price_eur": 26,
+  "assembly": [
+   "Hold the bass 15 mm too high against the shoebill's hip, push it on, and let it slide down until it stands on the desk.",
+   "Slide the banjo down onto the walrus from above, behind his right flipper.",
+   "Stretch one band over the two inner pins of the bass, then one over the two outer pins. Lay the strands in the notches.",
+   "Stretch one band over each pair of banjo pins, left and right. The two shortest bands belong here.",
+   "Pluck with one finger. To play for longer, hold the musician by the head."
+  ],
+  "everyday": "any four rubber bands",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_rubber-band.zip",
+   "mb": 7.6
+  },
+  "print": {
+   "time_h": 3.95,
+   "filament_g": 161.8,
+   "parts": 4
+  },
+  "view": {
+   "az": -15,
+   "el": 9
+  },
+  "without": {}
+ },
+ {
+  "slug": "tightrope",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Tightrope",
+  "missing": "string and coins",
+  "equation": [
+   "flamingo",
+   "string and coins"
+  ],
+  "kind": "a balancing flamingo on a unicycle",
+  "tagline": "A few coins from your pocket keep it upright.",
+  "story": "This flamingo rides a unicycle along a string. It carries a long pole with a few coins at each end, and the weight of the coins keeps it from falling. When it rolls, its legs turn the pedals.",
+  "how": "Put the same number of coins in both ends of the pole and set the wheel on the string. The coins hang lower than the string, so the flamingo swings back when you push it. Tilt the string a little and it rolls along.",
+  "fits": "A string of up to 3 metres, 1.5 to 5 mm thick, and two to six coins. One coin of 50 cents, 1 euro or 2 euros on each side is enough.",
+  "size": "About 16 cm wide and 19 cm high",
+  "notes": [
+   "Tie the string along a wall or above head height, and take it down after use.",
+   "Do not hang it over a bed or a cooker."
+  ],
+  "seo": {
+   "title": "Tightrope: balancing flamingo on a unicycle",
+   "description": "A flamingo rides a unicycle along a string. Coins from your pocket keep it upright, and its legs really pedal. 3D-printed, with free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Flamingo",
+   "hex": "#E8748E",
+   "filament": "any matte flamingo-pink PLA"
+  },
+  "backdrop": "#F7BAC7",
+  "price_eur": 22,
+  "assembly": [
+   "Push the crankshaft into the slot in the wheel until it clicks.",
+   "Turn the cranks level, in line with the opening of the fork, and slide the axle in. Lift the wheel and it stays in place.",
+   "For each leg, put the shin through the knee of the thigh at a right angle to its normal bend, then turn it.",
+   "Put the thigh on the hip of its body half in the same way. The toes point to the beak and the knee to the tail.",
+   "Put the three pegs in one half of the body.",
+   "Lower a body half over the pole, a finger's width out from the middle. Feed the pedal into the foot and slide the half in. Repeat with the other half and press them together.",
+   "Put the same number of coins in both ends of the pole. Set the wheel on the string."
+  ],
+  "everyday": "a string and two to six coins",
+  "hardware": null,
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail3": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_tightrope.zip",
+   "mb": 6.4
+  },
+  "print": {
+   "time_h": 1.4,
+   "filament_g": 33.5,
+   "parts": 12
+  },
+  "view": {
+   "az": 40,
+   "el": 6
+  },
+  "without": {}
+ },
+ {
+  "slug": "ringless",
+  "collection": "around-the-house",
+  "job": null,
+  "name": "Ringless",
+  "missing": "your rings",
+  "equation": [
+   "orrery",
+   "rings"
+  ],
+  "kind": "a ring holder with three moving planets",
+  "tagline": "Your rings become the rings of three planets.",
+  "story": "This ring holder is a small model of three planets and their sun. The planets have no rings, so you put yours on them when you go to bed. You can also turn a wheel and watch the planets go round.",
+  "how": "Put a ring over a planet. Small claws hold it around the middle, so small and large rings both fit. When you turn the wheel, all three planets go round the sun, and the inner one is the fastest.",
+  "fits": "One to three finger rings, 15 to 21 mm across the inside. That is almost every size.",
+  "size": "About 17 cm across and 10 cm high",
+  "notes": [
+   "Lift it by the foot, not by the sun or the planets.",
+   "Keep it on a table. It is not made for travelling."
+  ],
+  "seo": {
+   "title": "Ringless: planet ring holder for your bedside table",
+   "description": "Take off your rings and they become the rings of three small planets. Turn the wheel and the planets move. 3D-printed ring holder, free print files."
+  },
+  "mount": "desk",
+  "color": {
+   "name": "Dusk Blue Grey",
+   "hex": "#4A576C",
+   "filament": "Bambu PLA Basic Blue Grey"
+  },
+  "backdrop": "#8592A8",
+  "price_eur": 39,
+  "assembly": [
+   "Slide the smallest gear with the longest tube on to the centre post, gear down.",
+   "Drop the two gear cones on to their pins, big gear down, with the dot on each cone facing the post.",
+   "Slide on the middle gear, then the large gear. Turn each one a little until it drops between the cones.",
+   "Drop the knurled wheel on the outer tube. Turn it until the three keys fall into the slots.",
+   "Drop the middle arm on the next tube, then the arm with the sun on the innermost tube, in the same way.",
+   "Optional. Stick the silicone dots into the four recesses under the foot.",
+   "Nothing is glued. Lift it by the foot, not by the sun."
+  ],
+  "everyday": "one to three finger rings",
+  "hardware": "four self-adhesive silicone dots, 10 mm across, if you want to turn the wheel with one finger (optional)",
+  "printed": false,
+  "images": {
+   "detail1": {
+    "width": 1600,
+    "height": 1600
+   },
+   "detail2": {
+    "width": 1600,
+    "height": 1600
+   },
+   "hero": {
+    "width": 1600,
+    "height": 2000
+   },
+   "item": {
+    "width": 1600,
+    "height": 2000
+   },
+   "plate": {
+    "width": 1600,
+    "height": 1200
+   },
+   "wide": {
+    "width": 2400,
+    "height": 1350
+   },
+   "without": {
+    "width": 1600,
+    "height": 2000
+   }
+  },
+  "clip": true,
+  "zip": {
+   "file": "not-included_ringless.zip",
+   "mb": 8.8
+  },
+  "print": {
+   "time_h": 3.11,
+   "filament_g": 74.5,
+   "parts": 9
+  },
+  "view": {
+   "az": 20,
+   "el": 20
+  },
+  "without": {}
+ }
+]

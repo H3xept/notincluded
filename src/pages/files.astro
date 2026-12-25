@@ -1,0 +1,52 @@
+---
+import Files from "../components/Files.astro";
+import { licence, links } from "../config";
+import Page from "../layouts/Page.astro";
+import { absolute, collections, objects } from "../lib/objects";
+
+const makers = [["MakerWorld", links.makerworld], ["Printables", links.printables]].filter((l): l is [string, string] => l[1] !== null);
+---
+<Page
+  title="Free STL files: 3D-printed desk accessories"
+  description="Free STL files for every Not Included object: cable holder, phone stand, pen holder, key holder and more. One colour, no supports, no glue."
+  image={`/derived/collections/${collections[0]!.slug}.jpg`}
+  imageAlt="Objects from the newest collection"
+  theme="#141414"
+  headerInk={["#ffffff", "#ffffff", "#ffffff"]}
+  graph={[{
+    "@type": "CollectionPage", name: "Free print files", url: absolute("/files"), license: licence.url,
+    mainEntity: {
+      "@type": "ItemList", numberOfItems: objects.length,
+      itemListElement: objects.map((o, i) => ({ "@type": "ListItem", position: i + 1, name: o.name, url: absolute(`/objects/${o.slug}`) })),
+    },
+  }]}
+>
+  <section class="sheet files">
+    <div class="top">
+      <h1>Free print files</h1>
+      <div class="lead">
+        <p>If you have a 3D printer, you can print every object yourself.</p>
+        {links.kofi && <p>If you like one, you can <a href={links.kofi}>leave a tip on Ko-fi</a>.</p>}
+        {makers.length > 0 && <p>Also on {makers.map(([n, u], i) => <Fragment>{i > 0 && " and "}<a href={u}>{n}</a></Fragment>)}.</p>}
+      </div>
+    </div>
+    <ul class="settings">
+      <li><strong>Printer</strong> Any printer with a 0.4 mm nozzle and a bed of 18 × 18 cm or more.</li>
+      <li><strong>Plastic</strong> One colour of PLA, in layers of 0.20 mm. No supports, no glue.</li>
+      <li><strong>In the download</strong> STL files, print settings and the steps to put it together.</li>
+      {objects.some((o) => !o.printed) && <li><strong>New designs</strong> We test every design on a computer first. Where we have not printed one yet, its page says so.</li>}
+    </ul>
+    <Files />
+    <p>Licence: <a href={licence.url} rel="license">{licence.name}</a>. Print the objects, change them and share them with credit. Please do not sell the files or the prints.</p>
+  </section>
+</Page>
+
+<style>
+  .files { --ground: var(--black); --fore: var(--white); padding-top: clamp(8rem, 15vw, 13rem); display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .top { display: grid; gap: 1.5rem; }
+  h1 { font-size: clamp(2.5rem, 8.4vw, 9rem); line-height: 0.95; letter-spacing: -0.03em; }
+  .top .lead { display: grid; gap: 0.6em; }
+  .settings { display: grid; gap: 1.75rem 4vw; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+  .settings li { max-width: 26em; text-wrap: pretty; }
+  strong { display: block; font: 400 1.15rem/1 var(--display); margin-bottom: 0.6em; }
+</style>

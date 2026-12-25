@@ -1,0 +1,21 @@
+---
+/** The way to the collections, each in the colour of its first object. */
+import { toneStyle, type Collection } from "../lib/objects";
+interface Props { collections: Collection[] }
+const { collections } = Astro.props;
+---
+{collections.length > 0 && (
+  <nav aria-label="Collections">
+    {collections.map((c) => (
+      <a href={c.url} style={toneStyle(c.objects[0]!)}><strong>{c.name}</strong><span class="lead">{c.line}</span></a>
+    ))}
+  </nav>
+)}
+
+<style>
+  nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  a { container-type: inline-size; display: grid; gap: 1rem; align-content: end; min-height: clamp(13rem, 24vw, 24rem); padding: clamp(1.75rem, 3vw, 3rem) var(--gutter); background: var(--base); color: var(--onBase); text-decoration: none; }
+  strong { font: 400 clamp(1.9rem, 9cqi, 6.5rem)/0.96 var(--display); letter-spacing: -0.025em; }
+  a:hover strong { text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.1em; }
+  a:focus-visible { outline-offset: -8px; }
+</style>

@@ -1,0 +1,22 @@
+[
+ {
+  "slug": "desk-job",
+  "name": "Desk Job",
+  "line": "Nine funny desk accessories for the office and the home office.",
+  "about": "Each one needs something you already have at work, such as a phone, a few pens or a roll of tape.",
+  "seo": {
+   "title": "Desk Job: funny desk accessories and office gifts",
+   "description": "Nine funny desk accessories that need something from your drawer: a phone stand, a pen holder, a tape dispenser and more. 3D-printed, free print files."
+  }
+ },
+ {
+  "slug": "around-the-house",
+  "name": "Around the House",
+  "line": "Nine objects for the hallway, the bedroom and the laundry room.",
+  "about": "There are holders, wall decor and small machines. Each one needs something you already have at home, such as a sock, a pencil or your house key.",
+  "seo": {
+   "title": "Around the House: unusual 3D-printed home decor",
+   "description": "Nine unusual objects for the home: a holder for lost socks, a necklace stand, a mouse that guards your key and more. 3D-printed, with free print files."
+  }
+ }
+]

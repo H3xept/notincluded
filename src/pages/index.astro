@@ -1,0 +1,97 @@
+---
+import Closing from "../components/Closing.astro";
+import Intro from "../components/Intro.astro";
+import Pair from "../components/Pair.astro";
+import Quilt from "../components/Quilt.astro";
+import Rows from "../components/Rows.astro";
+import { contact, links } from "../config";
+import Page from "../layouts/Page.astro";
+import { absolute, collections, objects, spell, type Collection } from "../lib/objects";
+
+const [newest, ...older] = collections as [Collection, ...Collection[]];
+const [first, ...others] = newest.objects as [typeof objects[number], ...typeof objects];
+const elsewhere = Object.values(links).filter((l) => l !== null);
+---
+<Page
+  title="Not Included: funny 3D-printed desk accessories and gifts"
+  description="Small 3D-printed objects for your desk and home, each missing one thing you already own: a toothbrush, a pencil, an odd sock. The print files are free."
+  image={`/derived/${first.slug}/og.jpg`}
+  imageAlt={`${first.name}, once without its ${first.equation[1]} and once complete`}
+  theme={first.backdrop}
+  headerInk={[first.tones.header, first.tones.menu, first.tones.ink]}
+  headerShade={first.shades}
+  graph={[
+    { "@type": "WebSite", "@id": absolute("/#site"), name: "Not Included", url: absolute("/"), inLanguage: "en", publisher: { "@id": absolute("/#maker") } },
+    {
+      "@type": "Organization", "@id": absolute("/#maker"), name: "Not Included", url: absolute("/"), logo: absolute("/derived/icon-180.png"),
+      ...(contact.email && { email: contact.email }), ...(elsewhere.length > 0 && { sameAs: elsewhere }),
+    },
+  ]}
+>
+  <Pair object={first} layout="split" opening heading="h2" link>
+    <h1 class="lead">Funny 3D-printed objects for your desk and home. Each one is missing something you already own.</h1>
+  </Pair>
+
+  <div id="objects">
+    <section id={newest.slug} aria-labelledby={`${newest.slug}-name`}>
+      <div class="sheet">
+        <Intro collection={newest} heading="h2" />
+      </div>
+      <Rows objects={others} heading="h3" />
+    </section>
+
+    {older.map((c) => (
+      <section id={c.slug} aria-labelledby={`${c.slug}-name`}>
+        <div class="sheet">
+          <Intro collection={c} heading="h2">
+            <a slot="more" class="all" href={c.url}>See all {spell(c.objects.length)} at full size</a>
+          </Intro>
+        </div>
+        <Quilt objects={c.objects} />
+      </section>
+    ))}
+  </div>
+
+  <section class="sheet questions" aria-labelledby="questions">
+    <h2 id="questions" class="title">Common questions</h2>
+    <div class="grid">
+      <div>
+        <h3>Is something really missing?</h3>
+        <p>Yes. Every object needs something from your home, such as a pencil, a sock or a phone. The page of each object says what fits.</p>
+      </div>
+      <div>
+        <h3>Can I buy one?</h3>
+        {links.shop
+          ? <p>Yes. We print it and send it to you, without the missing thing. <a href={links.shop}>Go to the shop</a></p>
+          : <p>Not yet, the shop is not open. If you have a 3D printer or know somebody who does, you can <a href="/files">download the files</a> for free.</p>}
+      </div>
+      <div>
+        <h3>Is it a good gift?</h3>
+        <p>Yes, for example for a colleague or for Secret Santa. Most people already have the missing thing at home.</p>
+      </div>
+      <div>
+        <h3>What is it made of?</h3>
+        <p>Matte plastic (PLA) in one colour. It is printed in thin layers, so you can see fine lines on the surface. Do not leave it in a hot car.</p>
+      </div>
+      <div>
+        <h3>Are these photos?</h3>
+        <p>No. The pictures are computer renders, made from the same files that go to the printer. <a href="/about">See how we make the objects</a></p>
+      </div>
+      <div>
+        <h3>Is it a toy?</h3>
+        <p>No. These are decorative objects for ages 14 and above, and some have small parts.</p>
+      </div>
+    </div>
+  </section>
+
+  <Closing object={objects.at(-1)!} />
+</Page>
+
+<style>
+  h1 { font-family: var(--text); letter-spacing: 0; }
+  .all { display: block; width: fit-content; margin-top: 0.5em; }
+  .questions { --ground: var(--black); --fore: var(--white); display: grid; gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .grid { display: grid; gap: clamp(2rem, 3.5vw, 3.5rem) 4vw; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  h3 { font-size: clamp(1.25rem, 1.7vw, 1.6rem); margin-bottom: 0.7em; }
+  .grid p { max-width: 30em; text-wrap: pretty; }
+</style>

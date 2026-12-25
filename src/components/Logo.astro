@@ -1,0 +1,11 @@
+---
+/** The name with one letter missing. You supply it. */
+---
+<span class="vh">Not Included</span><span class="logo" aria-hidden="true">Not Incl<span class="slot"><span class="u">u</span></span>ded</span>
+
+<style>
+  .logo { font: 400 1em/1 var(--display); letter-spacing: -0.018em; white-space: nowrap; }
+  .slot { display: inline-block; position: relative; box-shadow: inset 0 -0.09em 0 currentColor; }
+  .u { display: inline-block; opacity: 0; transform: translateY(-0.9em) rotate(-14deg); transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.12s; }
+  :is(a:hover, a:focus-visible) .u { opacity: 1; transform: none; }
+</style>

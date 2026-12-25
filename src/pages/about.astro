@@ -1,0 +1,95 @@
+---
+import StepVisual from "../components/StepVisual.astro";
+import { contact } from "../config";
+import Page from "../layouts/Page.astro";
+import { absolute, example as o, toneStyle } from "../lib/objects";
+
+const steps = [
+  { id: "idea", title: "Idea", text: [
+    `We start with something that most people have at home, here a ${o.equation[1]}. Then we look for an object that needs it.`,
+    "If we have to explain the joke, we drop the idea.",
+  ] },
+  { id: "shape", title: "Shape", text: [
+    `We draw the object on a computer, around the ${o.equation[1]}. It has to work with a thin ${o.equation[1]} and with a thick one, because we do not know which one you have.`,
+  ] },
+  { id: "test", title: "Test", text: [
+    `The computer calculates what happens when you put the ${o.equation[1]} in and pull on it, first with a thin one and then with a thick one. If it does not hold, we change the shape and test it again.`,
+    "A computer test does not replace a real one, so we print an object and use it before we sell it.",
+  ] },
+  { id: "print", title: "Print", text: [
+    "The printer builds the object from thin layers of matte plastic, in one colour. That is why you can see fine lines on the surface.",
+  ] },
+] as const;
+---
+<Page
+  title="About: how our 3D-printed objects are made"
+  description="Not Included makes small 3D-printed objects that need one thing from your home. See how we draw, test and print them, with one object as the example."
+  image={`/derived/${o.slug}/og.jpg`}
+  imageAlt={`${o.name}, once without its ${o.equation[1]} and once complete`}
+  theme={o.tones.base}
+  headerInk={[o.tones.onBase, o.tones.onBase, o.tones.onBase]}
+  graph={[{ "@type": "AboutPage", name: "About Not Included", url: absolute("/about") }]}
+>
+  <div style={toneStyle(o)}>
+    <section class="sheet intro">
+      <h1>How we make the objects</h1>
+      <p class="lead">Not Included makes small 3D-printed objects that need one thing from your home before they work. This page uses the {o.name} as an example.</p>
+    </section>
+
+    <ol>
+      {steps.map((s) => (
+        <li>
+          <div class="art"><StepVisual object={o} step={s.id} /></div>
+          <div class="text">
+            <h2>{s.title}</h2>
+            {s.text.map((p) => <p>{p}</p>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <section class="sheet plain">
+      <div>
+        <h2>The pictures</h2>
+        <p>Every picture and clip on this site is a computer render, made from the files that go to the printer. A real print has fine lines and small marks that a render does not show in full.</p>
+      </div>
+      <div id="privacy">
+        <h2>Privacy</h2>
+        <p>This site sets no cookies and does not track you. What you type on it stays in your browser. GitHub hosts the site and sees your IP address, because it needs the address to send you the pages.</p>
+      </div>
+      {(contact.name || contact.email) && (
+        <div id="contact">
+          <h2>Contact</h2>
+          <p>
+            {contact.name && <Fragment>{contact.name}<br /></Fragment>}
+            {contact.postal && <Fragment>{contact.postal}<br /></Fragment>}
+            {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+          </p>
+        </div>
+      )}
+    </section>
+  </div>
+</Page>
+
+<style>
+  .intro { --ground: var(--base); --fore: var(--onBase); padding-top: clamp(8rem, 17vw, 15rem); display: grid; gap: clamp(2rem, 4vw, 3.5rem); }
+  h1 { font-size: clamp(2.5rem, 8.4vw, 9rem); line-height: 0.95; letter-spacing: -0.03em; }
+  .intro .lead { margin-left: auto; }
+
+  ol { counter-reset: step; }
+  li { counter-increment: step; display: grid; }
+  .art { aspect-ratio: 1; }
+  .text { padding: clamp(1.75rem, 4vw, 4rem) var(--gutter) clamp(3rem, 5vw, 4rem); display: grid; gap: 1.1rem; align-content: end; font-size: clamp(1.125rem, 1.45vw, 1.35rem); }
+  .text p { max-width: 32em; text-wrap: pretty; }
+  .text h2 { font-size: clamp(2rem, 4.2vw, 4rem); margin-bottom: 0.25em; }
+  .text h2::before { content: counter(step) ". "; }
+
+  .plain { --ground: var(--deep); --fore: var(--pale); display: grid; gap: 3rem 5vw; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .plain h2 { font-size: clamp(1.4rem, 2.2vw, 2rem); margin-bottom: 0.7em; }
+  .plain p { max-width: 30em; text-wrap: pretty; }
+
+  @media (min-width: 760px) {
+    li { grid-template-columns: 1fr 1fr; }
+    li:nth-child(even) .art { order: 2; }
+  }
+</style>

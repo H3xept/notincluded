@@ -1,0 +1,24 @@
+---
+/** An older collection, compact: the first object wide, the rest as a quilt of small fields that work the same way. */
+import Pair from "./Pair.astro";
+import { capital, type Item } from "../lib/objects";
+interface Props { objects: Item[] }
+const [first, ...rest] = Astro.props.objects as [Item, ...Item[]];
+const across = [4, 3].find((n) => rest.length % n === 0) ?? 4;
+---
+<Pair object={first} layout="split" heading="h3" link>
+  <p class="lead">{first.tagline}</p>
+  <p>{capital(first.kind)}. <a href={`/objects/${first.slug}`}>See how {first.name} works</a></p>
+</Pair>
+<div class="quilt" style={`--across:${across}`}>
+  {rest.map((o) => (
+    <Pair object={o} layout="tile" heading="h3" link>
+      <p>{capital(o.kind)}. <a href={`/objects/${o.slug}`}>See how it works</a></p>
+    </Pair>
+  ))}
+</div>
+
+<style>
+  .quilt { display: grid; grid-template-columns: 1fr 1fr; }
+  @media (min-width: 1000px) { .quilt { grid-template-columns: repeat(var(--across), 1fr); } }
+</style>

@@ -1,0 +1,128 @@
+---
+import display from "@fontsource/special-gothic-expanded-one/files/special-gothic-expanded-one-latin-400-normal.woff2?url";
+import text from "@fontsource-variable/special-gothic/files/special-gothic-latin-standard-normal.woff2?url";
+import Logo from "../components/Logo.astro";
+import { address, contact, licence, links } from "../config";
+import { absolute, collections } from "../lib/objects";
+import "../styles/global.css";
+
+interface Props {
+  /** The name of the site is added where it is not in there yet. */
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  /** Colour of the browser bar. */
+  theme: string;
+  /** Text colours on the first field: the name, the menu, and the name where it stands on a veil beside the picture. */
+  headerInk: [name: string, menu: string, veiled: string];
+  /** What lies behind the name and the menu where no text colour is readable on the bare field. */
+  headerShade?: Record<"header" | "menu", string>;
+  /** Facts for search engines, as schema.org nodes. */
+  graph?: object[];
+  /** Keeps the page out of search engines. */
+  hidden?: boolean;
+}
+const { title, description, image, imageAlt, theme, headerInk, headerShade, graph, hidden = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/(index)?$/, "");
+const canonical = absolute(path || "/");
+const full = title.startsWith("Not Included") ? title : `${title} | Not Included`;
+const social = [
+  ["MakerWorld", links.makerworld], ["Printables", links.printables], ["Instagram", links.instagram], ["TikTok", links.tiktok], ["Shop", links.shop], ["Ko-fi", links.kofi],
+].filter((l): l is [string, string] => l[1] !== null);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {hidden || !address ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/derived/icon-180.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content={theme} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Not Included" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={display} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={text} as="font" type="font/woff2" crossorigin />
+    {graph && <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header style={`--name:${headerInk[0]};--menu:${headerInk[1]};--veiled:${headerInk[2]};--name-shade:${headerShade?.header ?? "transparent"};--menu-shade:${headerShade?.menu ?? "transparent"}`}>
+      <a class="home" href="/"><Logo /></a>
+      <nav aria-label="Main">
+        <a href="/#objects">Objects</a>
+        <a href="/files" aria-current={path === "/files" ? "page" : undefined}>Files</a>
+        <a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <a class="home big" href="/"><Logo /></a>
+      <div class="cols">
+        <nav aria-label="All objects">
+          {collections.map((c) => (
+            <div>
+              <a class="shelf" href={c.url}>{c.name}</a>
+              <ul>{c.objects.map((o) => <li><a href={`/objects/${o.slug}`}><i style={`background:${o.color.hex}`} />{o.name}</a></li>)}</ul>
+            </div>
+          ))}
+        </nav>
+        {social.length > 0 && <ul>{social.map(([name, url]) => <li><a href={url} rel="me">{name}</a></li>)}</ul>}
+        <div class="small">
+          <p>Decorative objects, not toys. For ages 14 and above. The pictures are computer renders.</p>
+          <p>Files: <a href={licence.url} rel="license">{licence.name}</a>. Print, change and share them with credit. Please do not sell them.</p>
+          <p><a href="/about#privacy">Privacy</a>: no cookies, no tracking.</p>
+          {contact.email && <p>Questions: <a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: var(--gutter); top: -6rem; z-index: 30; padding: 0.6em 1em; background: var(--black); color: var(--white); }
+  .skip:focus { top: 0.75rem; }
+  main:focus { outline: none; }
+  header {
+    position: absolute; inset: 0 0 auto; z-index: 20; overflow-x: clip;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: clamp(1rem, 1.7vw, 1.6rem) var(--gutter);
+  }
+  .home { font-size: clamp(1.05rem, 1.7vw, 1.6rem); text-decoration: none; }
+  header .home { color: var(--name); --shade: var(--name-shade); --away: to right; }
+  header nav { --shade: var(--menu-shade); --away: to left; }
+  header :is(.home, nav) { position: relative; }
+  header :is(.home, nav)::before {
+    content: ""; position: absolute; z-index: -1; inset: -3rem -5rem -4rem; background: var(--shade); pointer-events: none;
+    mask: linear-gradient(#000 60%, transparent), linear-gradient(var(--away), #000 calc(100% - 4.5rem), transparent); mask-composite: intersect;
+  }
+  @media (min-width: 900px) and (min-aspect-ratio: 1/1) { header .home { color: var(--veiled); --shade: transparent; } }
+  header nav { color: var(--menu); display: flex; gap: clamp(0.7rem, 3vw, 2rem); font-size: clamp(0.9rem, 4vw, 1rem); font-weight: 500; }
+  header nav a { text-decoration: none; padding-block: 0.4rem; }
+  header nav a:is(:hover, [aria-current]) { text-decoration: underline; text-decoration-thickness: 0.12em; }
+
+  footer { background: var(--black); color: var(--white); padding: var(--band) var(--gutter) 2rem; }
+  .big { display: block; font-size: min(12.4vw, 13rem); margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  .cols { display: grid; gap: 2.5rem; font-size: 1rem; }
+  footer nav { display: grid; grid-template-columns: repeat(2, minmax(0, 11rem)); gap: 2.5rem 1.25rem; align-content: start; }
+  .shelf { display: inline-block; font: 400 0.95rem/1.1 var(--display); letter-spacing: -0.015em; padding-block: 0.3rem; margin-bottom: 0.5rem; text-decoration: none; }
+  .shelf:hover { text-decoration: underline; text-decoration-thickness: 0.12em; }
+  footer li a { display: inline-flex; align-items: center; gap: 0.6em; padding-block: 0.3rem; text-decoration: none; }
+  footer li a:hover { text-decoration: underline; }
+  footer i { width: 0.8em; height: 0.8em; }
+  .small { display: grid; align-content: start; gap: 0.7em; max-width: 34em; }
+  @media (min-width: 1000px) { .cols { grid-template-columns: auto auto minmax(20rem, 1fr); gap: 4vw; } }
+</style>

@@ -1,0 +1,15 @@
+---
+import Page from "../layouts/Page.astro";
+import { objects, toneStyle } from "../lib/objects";
+const o = objects[0]!;
+---
+<Page title="Page not included" description="This page does not exist." image={`/derived/${o.slug}/og.jpg`} imageAlt={`${o.name}, once without its ${o.equation[1]} and once complete`} theme={o.tones.base} headerInk={[o.tones.onBase, o.tones.onBase, o.tones.onBase]} hidden>
+  <section class="sheet" style={toneStyle(o)}>
+    <h1>Page not included.</h1>
+    <p class="lead">There is nothing at this address. <a href="/#objects">See all objects</a></p>
+  </section>
+</Page>
+<style>
+  .sheet { --ground: var(--base); --fore: var(--onBase); min-height: 80svh; display: grid; align-content: end; gap: 2rem; }
+  h1 { font-size: clamp(2.8rem, 10vw, 11rem); }
+</style>

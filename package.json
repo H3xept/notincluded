@@ -1,0 +1,28 @@
+{
+  "name": "not-included-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "derive": "bun scripts/derive.ts",
+    "dev": "bun run derive && bun --bun astro dev",
+    "build": "bun run derive && bun --bun astro build",
+    "preview": "bun --bun astro preview",
+    "check": "bun --bun astro check",
+    "audit": "bun scripts/audit.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/special-gothic": "^5.3.1",
+    "@fontsource/special-gothic-expanded-one": "^5.3.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^6"
+  }
+}

@@ -1,0 +1,28 @@
+---
+/** Objects at full size: two side by side, then one wide, and so on; a leftover gets a wide row. */
+import Pair from "./Pair.astro";
+import { capital, type Item } from "../lib/objects";
+interface Props { objects: Item[]; heading: "h2" | "h3" }
+const { objects, heading } = Astro.props;
+
+const rows: Item[][] = [];
+for (let i = 0, wide = objects.length % 3 === 1; i < objects.length; wide = !wide) {
+  const n = wide || i === objects.length - 1 ? 1 : 2;
+  rows.push(objects.slice(i, (i += n)));
+}
+---
+{rows.map((row, r) => (
+  <div class:list={["row", { two: row.length === 2 }]}>
+    {row.map((o) => (
+      <Pair object={o} layout={row.length === 2 ? "column" : "split"} side={r % 4 === 1 && row[0]!.textRight ? "left" : "right"} heading={heading} link>
+        <p class="lead">{o.tagline}</p>
+        <p>{capital(o.kind)}. <a href={`/objects/${o.slug}`}>See how {o.name} works</a></p>
+      </Pair>
+    ))}
+  </div>
+))}
+
+<style>
+  .row { display: grid; }
+  @media (min-width: 760px) { .two { grid-template-columns: 1fr 1fr; } }
+</style>

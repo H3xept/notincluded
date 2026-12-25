@@ -1,0 +1,36 @@
+---
+/** One picture per step of the making, all from the same object. */
+import { picture, type Item } from "../lib/objects";
+import layers from "../data/layers.json";
+
+interface Props { object: Item; step: "idea" | "shape" | "test" | "print" }
+const { object: o, step } = Astro.props;
+const stack = layers as { paths: string[]; box: string };
+---
+<div class:list={["visual", step]}>
+  {step === "idea" && <p class="sum"><span>{o.equation[0]}</span><span>+ {o.equation[1]}</span></p>}
+  {step === "shape" && (
+    <svg viewBox={stack.box} role="img" aria-label={`Slices through ${o.name}, stacked the way a printer builds them`}>
+      {stack.paths.map((d, i) => <path d={d} style={`--i:${i}`} />)}
+    </svg>
+  )}
+  {step === "test" && <img {...picture(o, "detail1")} sizes="(min-width: 760px) 50vw, 100vw" alt={`${o.name} holds on to the ${o.equation[1]}`} loading="lazy" />}
+  {step === "print" && <img {...picture(o, "plate")} sizes="(min-width: 760px) 50vw, 100vw" alt={`The printed parts of ${o.name} on the bed of the printer`} loading="lazy" />}
+</div>
+
+<style>
+  .visual { height: 100%; overflow: hidden; container-type: inline-size; display: grid; background: var(--base); color: var(--onBase); }
+  .visual img { width: 100%; height: 100%; object-fit: cover; }
+  .sum { align-self: end; padding: 7cqi; font: 400 14.5cqi/0.98 var(--display); letter-spacing: -0.025em; overflow-wrap: anywhere; }
+  .sum span { display: block; }
+  .shape { background: var(--field); color: var(--onField); place-items: center; }
+  svg { view-timeline: --stack; width: 86%; max-height: 92%; overflow: visible; }
+  path { fill: var(--field); stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      path { animation: lay linear both; animation-timeline: --stack; animation-range: cover calc(12% + var(--i) * 1%) cover calc(15% + var(--i) * 1%); }
+      @keyframes lay { from { opacity: 0; transform: translateY(-18px); } }
+    }
+  }
+</style>
